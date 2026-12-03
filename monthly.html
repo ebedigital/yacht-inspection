@@ -106,8 +106,10 @@ function validCatalog(obj){
     const n=String(name).trim().slice(0,100);if(!n||used.has(n.toLowerCase()))continue;
     used.add(n.toLowerCase());
     const disabledIds=Array.isArray(raw?.disabledIds)?[...new Set(raw.disabledIds.map(Number).filter(x=>masterItems.some(m=>m.id===x)))]:[];
-    const customItems=Array.isArray(raw?.customItems)?raw.customItems.slice(0,80).filter(x=>x&&Number.isInteger(+x.id)&&+x.id>=1000&&typeof x.name==='string'&&x.name.trim()).map(x=>({id:+x.id,name:x.name.trim().slice(0,130),mode:['single','dual'].includes(x.mode)?x.mode:'single',section:sectionsData.some(([n])=>n===x.section)?x.section:'Navigation / Safety / Deck'})):[];
-    clean[n]={disabledIds,customItems};
+    const coreNames=sectionsData.map(([title])=>title);
+    const customSections=Array.isArray(raw?.customSections)?[...new Set(raw.customSections.filter(x=>typeof x==='string').map(x=>x.trim().slice(0,80)).filter(x=>x&&!coreNames.some(c=>c.toLowerCase()===x.toLowerCase())))].slice(0,30):[];
+    const customItems=Array.isArray(raw?.customItems)?raw.customItems.slice(0,120).filter(x=>x&&Number.isInteger(+x.id)&&+x.id>=1000&&typeof x.name==='string'&&x.name.trim()).map(x=>({id:+x.id,name:x.name.trim().slice(0,130),mode:['single','dual'].includes(x.mode)?x.mode:'single',section:[...coreNames,...customSections].includes(x.section)?x.section:'Navigation / Safety / Deck'})):[];
+    clean[n]={disabledIds,customItems,customSections};
   }
   return clean;
 }
@@ -128,8 +130,8 @@ try{
  }
 }catch(e){console.warn('Boat catalog could not be restored',e)}
 function persistBoats(){try{localStorage.setItem(BOAT_KEY,JSON.stringify(boatCatalog));window.cyChecklistEdited?.();return true}catch(e){alert('Unable to save boat list. Export your boat settings as backup.');return false}}
-function currentBoatConfig(){return boatCatalog[state.boat]||{disabledIds:[],customItems:[]}}
-function activeSections(){const cfg=currentBoatConfig(),ex=new Set(cfg.disabledIds);return sectionsData.map(([name,rows])=>[name,[...rows.filter(([id])=>!ex.has(id)),...cfg.customItems.filter(x=>x.section===name).map(x=>[x.id,x.name,x.mode])]]).filter(([,rows])=>rows.length)}
+function currentBoatConfig(){return boatCatalog[state.boat]||{disabledIds:[],customItems:[],customSections:[]}}
+function activeSections(){const cfg=currentBoatConfig(),ex=new Set(cfg.disabledIds),names=[...sectionsData.map(([name])=>name),...(cfg.customSections||[])];return names.map(name=>{const core=sectionsData.find(([n])=>n===name);return [name,[...(core?core[1].filter(([id])=>!ex.has(id)):[]),...cfg.customItems.filter(x=>x.section===name).map(x=>[x.id,x.name,x.mode])]]}).filter(([,rows])=>rows.length)}
 function updateActiveItems(){const cfg=currentBoatConfig(),ex=new Set(cfg.disabledIds);allItems=[...masterItems.filter(x=>!ex.has(x.id)),...cfg.customItems.map(x=>({...x}))]}
 function syncBoatSelector(){
  const el=$('boat'),selected=state.boat;
@@ -156,16 +158,58 @@ function renderBoatEditor(){
  selector.value=boatCatalog[previous]?previous:(Object.keys(boatCatalog).sort()[0]||'');
  const name=selector.value,cfg=boatCatalog[name],target=$('boatEditor');
  if(!cfg){target.innerHTML='<p>No boats added yet.</p>';return;}
+ cfg.customSections=cfg.customSections||[];
  const disabled=new Set(cfg.disabledIds);
- target.innerHTML=`<h3>${escapeHtml(name)} · Checklist Editor</h3><p class="muted">Checked = show this checkpoint for ${escapeHtml(name)}. Unchecked = exclude it from inspections and PDF. Changes are saved automatically to this browser.</p>
+ const sectionNames=[...sectionsData.map(([n])=>n),...cfg.customSections];
+ const sectionOptions=sectionNames.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+ const customSectionsHtml=cfg.customSections.map((n,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #36475e"><strong style="flex:1">${escapeHtml(n)}</strong><button type="button" onclick="renameCustomSection(${i})">Rename</button><button type="button" onclick="removeCustomSection(${i})">Remove Section</button></div>`).join('')||'<p class="muted">No custom sections added yet.</p>';
+ target.innerHTML=`<h3>${escapeHtml(name)} · Checklist Editor</h3><p class="muted">Checked = include this checkpoint for ${escapeHtml(name)}. Unchecked = exclude it from the inspection and PDF. Changes save locally and sync to Firebase for Admin users.</p>
  <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="setAllBoatItems(true)">Select All ${masterItems.length}</button><button type="button" onclick="setAllBoatItems(false)">Clear All</button><button type="button" onclick="removeManagedBoat()">Remove Boat</button></div>
+ <h3>Custom Sections for ${escapeHtml(name)}</h3>
+ <div class="modalGrid"><div class="field"><label for="newSectionTitle">New section name</label><input id="newSectionTitle" maxlength="80" placeholder="e.g. Boston Whaler"></div><div class="field"><label>Manage Sections</label><button type="button" onclick="addCustomSection()">＋ Add Section</button></div></div>
+ <div>${customSectionsHtml}</div>
+ ${/^ho[’']?okipa$/i.test(name)?'<button type="button" onclick="addHookipaPresets()" style="margin-top:12px;border:1px solid #ba6269">＋ Add Ho’okipa Boston Whaler & Sailboat Templates</button>':''}
  ${sectionsData.map(([section,rows])=>`<h3>${escapeHtml(section)}</h3><div class="boatChecks">${rows.map(([id,n])=>`<label><input type="checkbox" data-check-id="${id}" ${disabled.has(id)?'':'checked'} onchange="toggleBoatItem(${id},this.checked)"><span><b>#${id}</b> ${escapeHtml(n)}</span></label>`).join('')}</div>`).join('')}
  <h3>Extra checkpoints for ${escapeHtml(name)}</h3>
  <div id="customBoatItems">${cfg.customItems.map(x=>`<div style="padding:7px 0;display:flex;gap:8px;justify-content:space-between;align-items:center"><span>#${x.id} ${escapeHtml(x.name)} · ${escapeHtml(x.section)} · ${escapeHtml(x.mode)}</span><button type="button" onclick="removeExtraCheck(${x.id})">Remove</button></div>`).join('')||'<p class="muted">No extra checkpoints.</p>'}</div>
- <div class="modalGrid"><div class="field"><label>New inspection item</label><input id="newItemText" placeholder="Describe checkpoint" maxlength="130"></div><div class="field"><label>Section</label><select id="newItemSection">${sectionsData.map(([n])=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('')}</select></div></div>
+ <div class="modalGrid"><div class="field"><label>New inspection item</label><input id="newItemText" placeholder="Describe checkpoint" maxlength="130"></div><div class="field"><label>Section</label><select id="newItemSection">${sectionOptions}</select></div></div>
  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px"><select id="newItemMode"><option value="single">Single result</option><option value="dual">Port & Starboard</option></select><button type="button" onclick="addExtraCheck()">＋ Add Checkpoint</button></div>`;
 }
-function addManagedBoat(){const input=$('newBoatName'),name=input.value.trim().slice(0,100);if(!name){alert('Enter a boat name.');return}if(Object.keys(boatCatalog).some(n=>n.toLowerCase()===name.toLowerCase())){alert('Boat already exists.');return}boatCatalog[name]={disabledIds:[],customItems:[]};persistBoats();input.value='';renderBoatEditor();$('manageBoat').value=name;renderBoatEditor();toast('Boat added with full master checklist.');}
+function selectedEditBoat(){return boatCatalog[$('manageBoat').value]}
+function sectionNameAvailable(cfg,title,ignore){return title&&title.length<=80&&![...sectionsData.map(([n])=>n),...(cfg.customSections||[]).filter((_,i)=>i!==ignore)].some(n=>n.toLowerCase()===title.toLowerCase())}
+function addCustomSection(){
+ const cfg=selectedEditBoat(),title=$('newSectionTitle').value.trim().replace(/\s+/g,' ');
+ if(!cfg||!sectionNameAvailable(cfg,title,-1)){alert('Enter a unique section name (up to 80 characters).');return}
+ cfg.customSections=cfg.customSections||[];cfg.customSections.push(title);persistBoats();renderBoatEditor();refreshSelectedBoat();
+}
+function renameCustomSection(index){
+ const cfg=selectedEditBoat();if(!cfg?.customSections?.[index])return;
+ const old=cfg.customSections[index],name=prompt('New name for section "'+old+'":',old)?.trim().replace(/\s+/g,' ');
+ if(name===undefined||name===old)return;
+ if(!sectionNameAvailable(cfg,name,index)){alert('Enter a unique section name (up to 80 characters).');return}
+ cfg.customSections[index]=name;for(const item of cfg.customItems)if(item.section===old)item.section=name;
+ persistBoats();renderBoatEditor();refreshSelectedBoat();
+}
+function removeCustomSection(index){
+ const cfg=selectedEditBoat();if(!cfg?.customSections?.[index])return;
+ const title=cfg.customSections[index],num=cfg.customItems.filter(x=>x.section===title).length;
+ if(!confirm('Remove section "'+title+'" and its '+num+' custom checkpoint(s) from this boat? This will not delete saved inspection history.'))return;
+ cfg.customSections.splice(index,1);cfg.customItems=cfg.customItems.filter(x=>x.section!==title);
+ persistBoats();renderBoatEditor();refreshSelectedBoat();
+}
+function addHookipaPresets(){
+ const name=$('manageBoat').value,cfg=selectedEditBoat();
+ if(!cfg||!/^ho[’']?okipa$/i.test(name))return;
+ const presets=[['Boston Whaler',['Battery Test','Engine Start / Flush','Gauges and Bilge Pump','General Inspection']],['Sailboat',['Battery Test','Gauges and Bilge Pump','General Inspection']]];
+ cfg.customSections=cfg.customSections||[];
+ const required=presets.filter(([sec])=>!cfg.customSections.some(s=>s.toLowerCase()===sec.toLowerCase()));
+ if(!required.length){alert('These sections already exist. Add checkpoints individually if needed.');return}
+ if(!confirm('Add Boston Whaler and Sailboat checklist sections for '+name+'? Please review each item with Travis before using them.'))return;
+ let next=Math.max(999,...Object.values(boatCatalog).flatMap(b=>b.customItems.map(x=>x.id)))+1;
+ for(const [sec,items] of required){cfg.customSections.push(sec);for(const item of items)cfg.customItems.push({id:next++,name:item,mode:'single',section:sec})}
+ persistBoats();renderBoatEditor();refreshSelectedBoat();
+}
+function addManagedBoat(){const input=$('newBoatName'),name=input.value.trim().slice(0,100);if(!name){alert('Enter a boat name.');return}if(Object.keys(boatCatalog).some(n=>n.toLowerCase()===name.toLowerCase())){alert('Boat already exists.');return}boatCatalog[name]={disabledIds:[],customItems:[],customSections:[]};persistBoats();input.value='';renderBoatEditor();$('manageBoat').value=name;renderBoatEditor();toast('Boat added with full master checklist.');}
 function toggleBoatItem(id,checked){const cfg=boatCatalog[$('manageBoat').value];if(!cfg)return;const ids=new Set(cfg.disabledIds);checked?ids.delete(id):ids.add(id);cfg.disabledIds=[...ids].sort((a,b)=>a-b);persistBoats();refreshSelectedBoat();}
 function setAllBoatItems(show){const cfg=boatCatalog[$('manageBoat').value];if(!cfg)return;cfg.disabledIds=show?[]:masterItems.map(x=>x.id);persistBoats();renderBoatEditor();refreshSelectedBoat()}
 function addExtraCheck(){const cfg=boatCatalog[$('manageBoat').value],name=$('newItemText')?.value.trim();if(!cfg||!name){alert('Enter a checkpoint name.');return}const existing=Object.values(boatCatalog).flatMap(b=>b.customItems).map(x=>x.id);const id=Math.max(999,...existing)+1;cfg.customItems.push({id,name,mode:$('newItemMode').value,section:$('newItemSection').value});persistBoats();renderBoatEditor();refreshSelectedBoat()}
