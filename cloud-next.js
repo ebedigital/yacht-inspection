@@ -2,7 +2,7 @@
 // Replaces cloud-next.js only; uses the existing Firebase configuration and Firestore rules.
 import './firebase-cloud.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
-import { getFirestore, doc, collection, onSnapshot, getDoc, setDoc, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
+import { getFirestore, doc, collection, onSnapshot, getDoc, setDoc, addDoc, getDocFromServer, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
 
 const auth = getAuth();
 const db = getFirestore();
@@ -183,7 +183,43 @@ saveButton?.addEventListener('click', async () => {
   try {
     const record = {...snap, createdAt: serverTimestamp(), createdBy: auth.currentUser.uid, createdByEmail: auth.currentUser.email || '', status: 'completed'};
     const result = await addDoc(collection(db, 'inspections'), record);
-    alert('Inspection saved. Record ID: ' + result.id + '\nPDFs are generated locally.');
+    // CY_GREEN_VERIFIED_PANEL_V2: only show verified success after a server read.
+    let serverVerified = false;
+    try {
+      const confirmed = await getDocFromServer(doc(db, 'inspections', result.id));
+      serverVerified = confirmed.exists();
+    } catch (verificationError) {
+      console.warn('Inspection created, but server verification was unavailable:', verificationError);
+    }
+    const existingNotice = document.getElementById('cyGreenInspectionNotice');
+    if (existingNotice) existingNotice.remove();
+    const notice = document.createElement('section');
+    notice.id = 'cyGreenInspectionNotice';
+    notice.setAttribute('role', 'status');
+    notice.setAttribute('aria-live', 'polite');
+    notice.style.cssText = 'margin:14px 0;padding:15px;border-radius:10px;border:1px solid ' + (serverVerified ? '#1b966d' : '#b98936') + ';background:#111e2d;color:#eaf3ff;line-height:1.55;';
+    const heading = document.createElement('div');
+    heading.style.cssText = 'font-weight:800;color:' + (serverVerified ? '#25c894' : '#efbf61') + ';margin-bottom:5px;';
+    heading.textContent = serverVerified ? 'âœ“ INSPECTION SAVED & VERIFIED' : 'INSPECTION SAVED â€” VERIFICATION PENDING';
+    const detail = document.createElement('div');
+    detail.textContent = serverVerified ? 'Saved to Firebase successfully. Record ID: ' + result.id : 'Firebase returned a record ID, but server verification is unavailable. Please check the Dashboard before trying to save again. Record ID: ' + result.id;
+    const help = document.createElement('div');
+    help.textContent = 'You can now view or generate the report from the dashboard.';
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;';
+    const view = document.createElement('a');
+    view.textContent = 'View Saved Report';
+    view.href = './report-viewer.html?id=' + encodeURIComponent(result.id);
+    view.style.cssText = 'display:inline-block;padding:10px 14px;background:#286857;border:1px solid #409f84;border-radius:7px;color:white;text-decoration:none;font-weight:700;';
+    const dashboard = document.createElement('a');
+    dashboard.textContent = 'Go to Dashboard';
+    dashboard.href = './index.html';
+    dashboard.style.cssText = 'display:inline-block;padding:10px 14px;background:#1d3046;border:1px solid #536680;border-radius:7px;color:white;text-decoration:none;font-weight:700;';
+    actions.append(view, dashboard);
+    notice.append(heading, detail, help, actions);
+    const host = panel || saveButton.parentElement || document.body;
+    host.append(notice);
+    notice.scrollIntoView({behavior:'smooth',block:'nearest'});
   } catch(error) { alert('Cloud record save failed: ' + error.message); console.error(error); }
   finally { saveButton.disabled = false; }
 });
