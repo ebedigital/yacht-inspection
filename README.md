@@ -1,28 +1,21 @@
-# Combined Yachting – Fleet Monthly Pilot (December 2026)
+# Combined Yachting Fleet V4 — Direct Firebase TEST ONLY
 
-**Additive test package.** Do not overwrite the existing `index.html`, `monthly.html`, `weekly.html`, `auth-gate.js`, or Firebase modules.
+This build reuses the existing Firebase project and approved user profiles. No existing `index.html`, `monthly.html`, `weekly.html`, `inspections`, or `checklistConfigs` is modified. The standalone Nauti Time app is untouched.
 
-## Test
+## Test-only cloud saves
 
-1. Extract and add the `fleet-monthly.html`, `fleet-checklists.js`, and `assets/` to the same GitHub Pages repository root for a test branch/preview.
-2. Visit `/fleet-monthly.html` to test boat-specific monthly checklists and PDF output.
-3. Test iPhone Safari (share/save), Android Chrome (Print > Save PDF), desktop print, and a full 99-item Nauti Time report.
-4. Do **not** publish/live-link from the existing dashboard until all checklists have been reviewed by Sheree and permissions are configured.
+All new Fleet records carry `testOnly: true`. The app verifies the saved document by reading it back from the server. Admins may delete **only** test-tagged reports and their related notes/audit revisions. All deletes require a confirmation. Firestore security rules enforce these restrictions independently of the UI.
 
-## Scope and important limitations
+**Do not use real customer data yet.** This is a pilot until security tests, completeness validation, and actual iOS/Android PDF regression testing pass. The current Fleet V3 save handler allows partially filled test checklists and requires at least one result; don't treat that as approval for official inspection submission.
 
-- Source checklists were transcribed from seven historical PDFs. Nauti Time's existing verified 99-checkpoint source is preserved. **Checklists require human review**, especially wrapped names, section boundaries, and port/starboard applicability.
-- **Sweat Equity intentionally has no inspection checklist** until supplied/approved.
-- This is an **independent local-draft pilot**. It does not write to Firebase, JobTread, or cloud inspection history; the existing Firebase dashboard remains untouched.
-- `Boat Templates` changes are stored **only in this browser's localStorage**, not centrally. Public use of template editing is not a secure substitute for admin-only Firebase management.
-- If using this test page publicly, do not include confidential customer/access information. The data files include vessel name and model only, not private access codes, phone numbers, or serial numbers.
-- The PDF renderer and mobile iOS/Android paths are inherited from Nauti Time V4.6; **physical mobile regression tests remain required**.
-- Yacht image screenshots are retained locally in assets for offline review; confirm photo usage authorization before publishing.
-- `checklists-review.json` is a review artifact; it is not the inspection history and does not contain past results.
+## Installation
 
-## V2 changes (pilot)
-- Black → charcoal → muted steel-blue gradient on `fleet-dashboard.html`.
-- In `fleet-monthly.html`, local **Save Inspection to Local History**, **Edit Notes / View PDF**, **Save Notes Revision**, and **Return to Current Draft**. Notes include optional observations, finding descriptions, priorities and overall recommendations. Inspector, date, and check results remain locked while editing archived notes.
-- Revisions keep before/after values and timestamps in this browser. There is **no Firebase sync, server audit trail, authentication, or automatic JobTread upload**. Browser cache clearing can delete records; users should still export JSON backups.
-- V4.6 PDF functions were left intact; iOS/Android device testing remains necessary.
-- Only add/replace the pilot files to a separate **private testing setup**. Do not publish sensitive saved reports to a public static site.
+1. Back up the current GitHub files and Firestore rules.
+2. In Firebase Console > Firestore Database > Rules, compare / use the included `firestore.rules` as a **complete replacement** of the prior reviewed draft. The existing Monthly/Weekly sections are retained. Publishing changes authorization for the whole Firebase project, so run permission tests before real data use.
+3. Replace `fleet-monthly.html`, add/replace `fleet-firebase.js`. Retain `fleet-dashboard.html`, `fleet-checklists.js`, images from the previous pilot. Do not overwrite original `monthly.html`, `weekly.html`, or `index.html`.
+4. Sign in at the original dashboard as an approved Firebase account, then open `fleet-dashboard.html`, choose a boat, enter dummy inspection data and click Save to Firebase. Use an admin account to test Edit Notes and Delete TEST.
+5. The new rules permit admin-only test deletion of `fleetInspections`, `fleetReportNotes`, and `fleetRevisions`; non-test reports and old inspections cannot be deleted through these new rules.
+
+## Warning
+
+JavaScript static checks only; Firestore emulator rule tests and live role testing have NOT been executed in this build. No deployment or production Firebase writes were performed. Publishing is a user action, not automatic.

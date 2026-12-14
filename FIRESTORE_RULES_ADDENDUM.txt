@@ -1,0 +1,45 @@
+MERGE THESE MATCH RULES INSIDE YOUR EXISTING Firestore `service cloud.firestore { match /databases/{database}/documents { ... } }` BLOCK. KEEP ALL YOUR CURRENT RULES.
+
+function fleetUser() {
+  return request.auth != null
+    && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+    && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true
+    && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','technician'];
+}
+function fleetAdmin() {
+  return fleetUser() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+}
+match /fleetInspections/{reportId} {
+  allow get, list: if fleetUser();
+  allow create: if fleetUser()
+    && request.resource.data.createdBy == request.auth.uid
+    && request.resource.data.schema == 'fleet-v3'
+    && request.resource.data.type == 'monthly'
+    && request.resource.data.revisionCount == 0
+    && request.resource.data.checklist is list
+    && request.resource.data.answers is map;
+  // Preserve ORIGINAL inspector results and metadata: immutable after creation.
+  allow update, delete: if false;
+}
+match /fleetReportNotes/{reportId} {
+  allow get, list: if fleetUser();
+  allow create: if fleetAdmin()
+    && exists(/databases/$(database)/documents/fleetInspections/$(reportId))
+    && request.resource.data.reportId == reportId
+    && request.resource.data.lastEditedBy == request.auth.uid
+    && request.resource.data.revisionCount == 1
+    && request.resource.data.keys().hasOnly(['notesByIndex','overallNotes','revisionCount','updatedAt','lastEditedBy','reportId']);
+  allow update: if fleetAdmin()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notesByIndex','overallNotes','revisionCount','updatedAt','lastEditedBy'])
+    && request.resource.data.reportId == resource.data.reportId
+    && request.resource.data.lastEditedBy == request.auth.uid
+    && request.resource.data.revisionCount == resource.data.revisionCount + 1;
+  allow delete: if false;
+}
+match /fleetRevisions/{revisionId} {
+  allow get, list: if fleetUser();
+  allow create: if fleetAdmin() && request.resource.data.changedBy == request.auth.uid;
+  allow update, delete: if false;
+}
+
+NOTE: Original `fleetInspections` results are immutable by Firestore Rules. Notes overlays are stored in `fleetReportNotes` and versioned audit events in `fleetRevisions`. The current admin UI constrains notes keys, but admin's notes payload is not independently type-validated for every nested field by this rule. Review and test these additive rules with Firebase Rules Playground before using real customer data. Deny-all should remain the default outside these rules.
