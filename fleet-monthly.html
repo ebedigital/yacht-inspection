@@ -1,0 +1,633 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nauti Time | Combined Yachting Monthly Inspection</title>
+<style>:root{color-scheme:dark;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:#07131f;color:#edf4fb}.wrap{max-width:980px;margin:auto;padding:20px}.top{background:#0d1e30;border-bottom:2px solid #bc3447}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:3px;font-size:16px}.logo em{font-style:normal;color:#e4495a}.tag{color:#93a7bd;font-size:12px}.banner{background:#152d43;border:1px solid #36536a;border-radius:8px;padding:12px 16px;margin:20px 0;color:#c0d5e7}.banner strong{color:#f1c46a}h1{font-size:25px;margin-bottom:8px}h2{font-size:18px;margin:0}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}.meta label{font-size:13px;color:#9db4c7;display:flex;flex-direction:column;gap:6px}input,select,textarea{background:#101f30;border:1px solid #3b4d61;border-radius:7px;color:#edf4fb;padding:12px;font:inherit;min-width:0;width:100%}.section{margin:18px 0;border:1px solid #263d53;border-radius:14px;overflow:hidden;background:#0d1c2d}.section-title{background:#15283e;border-bottom:1px solid #2f4660;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:8px}.section-title span{color:#87a0b6;font-size:12px}.item{padding:16px 20px;border-bottom:1px solid #1f3347}.item:last-child{border:0}.itemheader{display:flex;align-items:center;justify-content:space-between;gap:10px}.itemheader strong{font-size:14px;line-height:1.4}.itemheader small{color:#9fb2c7}.num{color:#e44c60;display:inline-block;min-width:38px;font-variant-numeric:tabular-nums}.fields{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 6px;padding-left:38px}.mini{display:flex;align-items:center;gap:8px;flex:1 1 220px;font-size:12px;color:#9eb2c8}.mini span{min-width:72px}.mini input,.mini select{flex:1}details{padding-left:38px;font-size:12px;color:#97afc5}summary{cursor:pointer;padding:6px 0}textarea{margin-top:6px}.toolbar{position:sticky;bottom:0;background:#081521ed;backdrop-filter:blur(10px);border-top:1px solid #3b4858;padding:12px 0}.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{border:1px solid #3b5065;border-radius:8px;background:#1b3045;color:white;font-weight:bold;padding:12px 16px;cursor:pointer}button.primary{background:#d73c4c;border-color:#d73c4c}#state{margin-right:auto;color:#90afbd;font-size:12px}.foot{font-size:12px;color:#9fb2c7;padding:18px 0 30px}#count{color:#95adbf;font-size:13px}@media(max-width:560px){.wrap{padding:12px}.meta{grid-template-columns:1fr}.section-title{padding:14px}.item{padding:14px}.fields{padding-left:0}.mini{flex-basis:100%}details{padding-left:0}.itemheader{align-items:flex-start}}@media print{:root{color-scheme:light}body{background:white;color:black}.top,.toolbar,.banner button{display:none}.section{break-inside:avoid;background:white;border-color:#aaa}.section-title{background:#eee;color:black}.item{break-inside:avoid;border-color:#ccc}.meta input,select,textarea{color:#000;background:white;border:1px solid #bbb}.itemheader small,.num,.tag,#count{color:#444}details{display:none}.banner{border:1px solid #bbb;background:white;color:black}h1{color:black}} 
+.finding{margin:12px 0 8px 38px;padding:13px;border:1px solid #804351;background:#2a1d2b;border-radius:10px;color:#ffd1d8}
+.finding .finding-heading{font-size:12px;font-weight:bold;margin-bottom:10px;color:#ffadb9}
+.finding label{display:block;font-size:12px;font-weight:bold;margin-top:9px}
+.finding textarea,.finding select{display:block;width:100%;margin-top:5px;border:1px solid #885264;background:#190f1b}
+.finding select{color:white}.finding textarea{min-height:76px}
+.finding textarea:focus,.finding select:focus{outline:2px solid #d83b4a;outline-offset:1px}
+.finding .required-hint{font-size:11px;color:#ffbac3;margin-top:5px}
+@media(max-width:560px){.finding{margin-left:0}}
+@media print{.finding{background:#fff;color:#000;border:1px solid #aaa}.finding .finding-heading,.finding .required-hint{color:#000}.finding textarea,.finding select{background:#fff;color:#000}}
+</style>
+<style>
+#printCompact{display:none}
+@page{size:letter portrait;margin:0.40in 0.45in}
+@media print{
+ html,body{margin:0!important;padding:0!important;color:#111!important;background:#fff!important;font-family:Arial,sans-serif!important;font-size:8.4pt!important}
+ body > .top,main.wrap,.toolbar{display:none!important}
+ #printCompact{display:block!important;margin:0!important;padding:0!important;color:#111!important;max-width:none!important}
+ #printCompact *{box-sizing:border-box}
+ #printCompact .print-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #b82e43;padding:0 0 7px;margin:0 0 8px}
+ #printCompact .print-brand{font-weight:800;font-size:15pt;letter-spacing:1px}
+ #printCompact .print-brand span{color:#b82e43}
+ #printCompact h1{font-size:14pt;margin:0 0 4px;color:#111!important}
+ #printCompact .sub{font-size:8pt;color:#555}
+ #printCompact .print-meta{display:flex;gap:14px;margin:8px 0 10px;font-size:8pt;flex-wrap:wrap}
+ #printCompact .print-section{margin:0 0 9px;break-inside:auto;page-break-inside:auto}
+ #printCompact h2{font-size:9pt;margin:0;background:#e7eaee;border-top:1px solid #999;border-bottom:1px solid #999;padding:5px 6px;color:#111!important;break-after:avoid;page-break-after:avoid}
+ #printCompact table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt}
+ #printCompact th{background:#f4f5f6;font-size:7.6pt;text-transform:uppercase;letter-spacing:.1px}
+ #printCompact td,#printCompact th{border-bottom:1px solid #d4d4d4;padding:4px 5px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+ #printCompact tbody tr{break-inside:avoid;page-break-inside:avoid}
+ #printCompact .n{width:30px;color:#777}
+ #printCompact .result{width:110px}
+ #printCompact .split{width:105px}
+ #printCompact .reading{width:140px}
+ #printCompact .bad{font-weight:700;color:#a11e35}
+ #printCompact .notes-block{padding:5px 7px;border-bottom:1px solid #ddd;break-inside:avoid;font-size:8pt}
+ #printCompact .notes-block strong{font-weight:700}
+ #printCompact .print-footer{margin-top:12px;border-top:1px solid #ddd;padding-top:5px;font-size:7pt;color:#666}
+}
+</style>
+<style>
+/* Company-provided branding embedded directly for offline use and PDF printing. */
+.top .cy-company-logo{display:block;width:min(280px,72vw);height:auto;object-fit:contain}
+#printCompact .print-head .cy-company-logo{display:block;width:220px;max-width:100%;height:auto;object-fit:contain}
+@media print{
+ #printCompact .print-head .cy-company-logo{width:185px!important;max-height:42px!important;object-fit:contain!important}
+ #printCompact .print-head{align-items:center!important}
+ #printCompact .print-footer{font-size:7pt;color:#555}
+}
+</style>
+<style>
+/* V3: unobtrusive inspection actions on small and large screens */
+.top{position:sticky;top:0;z-index:30}.header-actions{display:flex;align-items:center;gap:14px}.hamburger{width:44px;height:42px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#172b41;border:1px solid #52667a;border-radius:9px;flex-shrink:0}.hamburger span{display:block;width:21px;height:2px;border-radius:1px;background:#eff5fb}.hamburger:focus-visible,.action-menu button:focus-visible{outline:3px solid #ffa0af;outline-offset:2px}.menu-backdrop{position:fixed;inset:0;background:#020712aa;z-index:39}.action-menu{position:fixed;top:62px;right:max(12px,calc((100vw - 980px)/2 + 14px));z-index:40;width:min(340px,calc(100vw - 24px));padding:15px;background:#102338;border:1px solid #52667a;border-radius:13px;box-shadow:0 20px 50px #000a;display:flex;flex-direction:column;gap:9px}.action-menu[hidden],.menu-backdrop[hidden]{display:none!important}.action-menu button:not(.menu-close){width:100%;text-align:left}.action-menu .primary{text-align:center!important}.action-menu .destructive{border-color:#954457;color:#ffb9c3;background:#36202c}.menu-heading{font-size:12px;font-weight:bold;letter-spacing:1.4px;color:#d8e6f4;display:flex;justify-content:space-between;align-items:center}.action-menu .menu-close{padding:5px 9px}.menu-state{font-size:12px;color:#9fb4c9;padding:5px 1px 9px}.menu-divider{border-top:1px solid #354b60}.toolbar{display:none!important}
+@media(max-width:560px){.top .wrap{padding:10px 12px}.top .cy-company-logo{width:min(218px,65vw)}.top .tag{display:none}.action-menu{top:64px;right:10px}}
+@media print{
+ .hamburger,.action-menu,.menu-backdrop{display:none!important}
+ #printCompact h1{font-size:15pt;margin:4px 0 7px!important;text-transform:uppercase;letter-spacing:.15px}
+ #printCompact .print-meta{margin:3px 0 6px!important;gap:5px 14px;font-size:8pt}
+ #printCompact .print-stats{font-size:8pt;padding:4px 0 5px;border-bottom:1px solid #aaa;display:flex;gap:15px;margin-bottom:7px}
+ #printCompact .print-findings{margin:4px 0 9px;break-inside:auto}
+ #printCompact .print-findings h2{background:none;border:0;border-bottom:1px solid #444;font-size:10pt;padding:4px 0;margin:0 0 4px}
+ #printCompact .finding-line{border-left:2px solid #c32743;padding:3px 0 4px 7px;margin:3px 0 5px;break-inside:avoid;page-break-inside:avoid;font-size:7.9pt}
+ #printCompact .finding-line strong{font-size:8pt}
+ #printCompact .finding-line .priority{color:#a11e35}
+ #printCompact .print-section{margin-bottom:7px!important}
+ #printCompact table{font-size:7.3pt!important}
+ #printCompact th{font-size:7.1pt!important}
+ #printCompact td,#printCompact th{padding:3px 4px!important;line-height:1.23}
+ #printCompact td.notes{font-size:7.15pt;line-height:1.2}
+ #printCompact .not-sat{color:#a11e35;font-weight:700}
+ #printCompact .print-section h2{font-size:8.5pt!important;padding:3px 5px!important}
+ #printCompact .print-footer{font-size:6.8pt}
+}
+</style><style>
+/* V4: clean end-of-form PDF actions; mobile friendly */
+.report-bottom-actions{display:flex;gap:12px;margin:22px 0 34px;padding:18px 0;border-top:1px solid #355067}
+.report-bottom-actions button{flex:1;min-height:50px;font-size:15px;text-align:center}
+.report-bottom-actions .preview-action{background:#193047;border:1px solid #55718c}
+.report-bottom-actions .generate-action{background:#d73c4c;border-color:#d73c4c}
+.report-preview-overlay[hidden]{display:none!important}
+.report-preview-overlay{position:fixed;inset:0;z-index:99;background:#02070ddc;display:flex;align-items:center;justify-content:center;padding:12px}
+.report-preview-shell{width:min(1040px,100%);height:min(94vh,100%);display:flex;flex-direction:column;border:1px solid #536980;border-radius:12px;background:#102338;overflow:hidden}
+.report-preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#162d43;color:#fff}
+.report-preview-head>div{display:flex;gap:8px}.report-preview-head button{padding:8px 11px}.report-preview-head button:first-child{background:#d73c4c;border-color:#d73c4c}
+#reportPreviewFrame{width:100%;min-height:0;flex:1;border:0;background:white}
+.preview-help{margin:0;padding:8px 12px;font-size:12px;color:#bbccda}
+body.preview-open{overflow:hidden}
+@media(max-width:560px){.report-bottom-actions{gap:8px}.report-bottom-actions button{padding:12px 8px;font-size:13px}.report-preview-overlay{padding:4px}.report-preview-shell{height:98vh}.report-preview-head{padding:10px;flex-wrap:wrap}.report-preview-head strong{font-size:12px}.report-preview-head button{font-size:12px}}
+@media print{.report-bottom-actions,.report-preview-overlay{display:none!important}}
+</style><style id="native-mobile-print-fix">
+@media print {
+ .report-preview-overlay, .report-bottom-actions, .action-menu,
+ .menu-backdrop, .hamburger { display:none!important; }
+ html, body { overflow:visible!important; }
+ #printCompact { display:block!important; }
+}
+</style><style>
+.fleet-panel{max-width:1100px;margin:18px auto;padding:18px;border:1px solid #344b65;border-radius:13px;background:#112136;color:#eef4fa}.fleet-panel[hidden],.fleet-warning[hidden]{display:none}.fleet-nav,.fleet-top,.fleet-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.fleet-nav a{color:#cbd8e8}.pilot-tag{font-size:10px;color:#f3bac1;letter-spacing:1.5px}.fleet-top{margin-top:18px}.fleet-top select,.fleet-panel input,.fleet-panel textarea,.fleet-panel select{background:#0b1626;color:white;border:1px solid #496078;padding:10px;border-radius:8px;margin:6px;max-width:100%}.fleet-panel textarea{display:block;width:100%;font-size:12px}.fleet-panel label{display:block}.fleet-profile{display:flex;gap:15px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#cbd8e8}.fleet-profile strong{color:white}.fleet-warning{background:#553528;border:1px solid #d8904d;padding:18px;border-radius:9px;margin:20px 0}.fleet-panel button{margin:4px}
+@media(max-width:650px){.fleet-panel{margin:12px;padding:13px}.fleet-top{align-items:stretch}.fleet-top>div{width:100%}.fleet-top select{width:100%;margin-left:0}}
+@media print{.fleet-panel{display:none!important}.fleet-warning{display:none!important}}
+</style><style id="fleet-history-v2">
+.fleet-history-list{display:grid;gap:9px;margin-top:14px}.fleet-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #344e69;border-radius:9px;padding:12px;background:#0b1827}.fleet-history-row p{margin:4px 0 0;color:#b9cce1;font-size:12px}.fleet-history-row button{font-size:12px;padding:9px 11px}.fleet-archive-alert{background:#26394a;border-left:4px solid #d82138;padding:12px;border-radius:5px}.fleet-panel #fleetSaveRecord,.fleet-panel #fleetSaveRevision{background:#b71e36;color:#fff;border:1px solid #d23c53}.fleet-archive-muted{opacity:.5}@media print{#fleetHistoryPanel{display:none!important}}
+</style></head><body><header class="top"><div class="wrap head"><img class="cy-company-logo" src="data:image/jpeg;base64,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" alt="Combined Yachting Inc. company logo"><div class="header-actions"><div class="tag">MONTHLY YACHT INSPECTION</div><button type="button" id="menuToggle" class="hamburger" aria-expanded="false" aria-controls="actionMenu" aria-label="Open inspection actions menu"><span></span><span></span><span></span></button></div></div></header><main class="wrap"><section class="fleet-panel"><div class="fleet-nav"><a href="./fleet-dashboard.html">← Fleet Dashboard</a><span class="pilot-tag">FLEET MONTHLY PILOT · LOCAL DRAFTS</span></div>
+<div class="fleet-top"><div><strong>Choose Yacht</strong><select id="fleetBoatSelect" aria-label="Choose yacht"></select></div><div class="fleet-tools"><button type="button" id="fleetSettings">⚙ Boat Templates</button><button type="button" id="fleetReturn">← Dashboard</button></div></div>
+<div id="fleetProfile" class="fleet-profile"></div></section>
+<section id="fleetHistoryPanel" class="fleet-panel" aria-label="Local inspection history">
+ <div class="fleet-nav"><div><h2 style="margin:0 0 6px">Inspection History &amp; Edit Notes</h2><p style="margin:0;font-size:12px;color:#b8cbe0">Saved on this browser only. Not synced with Firebase or JobTread.</p></div><button type="button" id="fleetSaveRecord">Save Inspection to Local History</button></div>
+ <p id="fleetArchiveMode" class="fleet-archive-alert" hidden></p>
+ <div id="fleetHistoryList" class="fleet-history-list" aria-live="polite"></div>
+ <div id="fleetArchiveActions" hidden><button type="button" id="fleetSaveRevision">Save Notes Revision</button><button type="button" id="fleetBackDraft">Return to Current Draft</button></div>
+</section>
+<div id="fleetSettingsPane" class="fleet-panel" hidden><h2>Boat Template Management (This Browser Only)</h2><p>This pilot stores custom templates locally. Export your template JSON to back it up. Nothing is written to Firebase or JobTread.</p><label>Boat Name<input id="fleetNewBoat" placeholder="New boat name"></label><label>Starting Template<select id="fleetCopyBoat"></select></label><button id="fleetAddBoat" type="button">Add Boat (Local Only)</button><hr><label>Manage selected yacht checklist (JSON)<textarea id="fleetTemplateJson" rows="8" spellcheck="false"></textarea></label><button id="fleetApplyTemplate" type="button">Save Checklist Changes Locally</button><button id="fleetDownloadTemplate" type="button">Export Template JSON</button><button id="fleetCloseSettings" type="button">Close Settings</button></div><h1><span id="fleetTitle">Nauti Time — Monthly Inspection</span></h1><p id="count"></p><div class="meta"><label>Yacht<input id="fleetYacht" value="Nauti Time" disabled></label><label>Inspection date<input id="date" type="date"></label><label>Inspector<input id="inspector" placeholder="Enter inspector name"></label><label>Inspection type<input value="Monthly" disabled></label></div><div id="fleetWarning" class="fleet-warning" hidden></div><div id="sections"></div><textarea id="overallNotes" hidden aria-hidden="true"></textarea><div class="report-bottom-actions"><button id="previewReport" type="button" class="preview-action">👁 Preview</button><button id="generatePDF" type="button" class="generate-action">▣ Generate PDF</button></div></main><article id="printCompact" aria-label="Compact printable inspection report"></article><div id="menuBackdrop" class="menu-backdrop" hidden></div><div id="reportPreview" class="report-preview-overlay" hidden role="dialog" aria-modal="true" aria-label="Inspection Report Preview"><div class="report-preview-shell"><div class="report-preview-head"><strong>Monthly Yacht Inspection — Preview</strong><div><button type="button" id="previewPrint">Generate PDF</button><button type="button" id="closePreview" aria-label="Close Preview">✕</button></div></div><iframe id="reportPreviewFrame" title="Nauti Time Inspection Report Preview"></iframe><p class="preview-help">Use Generate PDF and choose “Save as PDF” in the browser print dialog.</p></div></div><nav id="actionMenu" class="action-menu" aria-label="Inspection actions" hidden><div class="menu-heading">INSPECTION ACTIONS <button type="button" id="menuClose" class="menu-close" aria-label="Close menu">✕</button></div><div id="state" class="menu-state" aria-live="polite">Local draft • no cloud sync</div><button type="button" id="saveDraft">Save Draft</button><button type="button" id="export">Download Backup JSON</button><button type="button" id="importBtn">Import JSON / Edit Report</button><button type="button" id="menuPreview">Preview Report</button><button type="button" id="print" class="primary">Generate PDF</button><div class="menu-divider"></div><button type="button" id="reset" class="destructive">Clear Draft</button><input id="importFile" type="file" accept=".json,application/json" hidden></nav><script src="./fleet-checklists.js"></script>
+<script>
+const originalChecklist = [{"section":"Engine Room — Port & Starboard","name":"Engine operating hours","mode":"reading"},{"section":"Engine Room — Port & Starboard","name":"Engine oil level & condition","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"Engine coolant level","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"Drive / transmission fluid level","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"Engine belt condition","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"Hoses & clamps","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"Mercathode condition","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"Primary fuel filter condition","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"Engine mounts","mode":"dual"},{"section":"Engine Room — Port & Starboard","name":"RPM at idle","mode":"reading"},{"section":"Engine Room — Port & Starboard","name":"Oil pressure","mode":"reading"},{"section":"Engine Room — Port & Starboard","name":"Engine temperature","mode":"reading"},{"section":"Engine Room — Port & Starboard","name":"Engine battery voltage","mode":"reading"},{"section":"Generator","name":"Generator operating hours","mode":"reading"},{"section":"Generator","name":"Oil level & condition","mode":"single"},{"section":"Generator","name":"Coolant level","mode":"single"},{"section":"Generator","name":"Belt condition","mode":"single"},{"section":"Generator","name":"Hoses & clamps","mode":"single"},{"section":"Generator","name":"Thru-hull valve / exercise","mode":"single"},{"section":"Generator","name":"Raw-water strainer","mode":"single"},{"section":"Generator","name":"Fuel filter","mode":"single"},{"section":"Generator","name":"Generator mounts","mode":"single"},{"section":"Engine Room — Additional Systems","name":"Engine hatches / seals","mode":"single"},{"section":"Engine Room — Additional Systems","name":"Steering system","mode":"single"},{"section":"Engine Room — Additional Systems","name":"Engine room fire extinguisher","mode":"single"},{"section":"Engine Room — Additional Systems","name":"Fuel tank fittings","mode":"single"},{"section":"Engine Room — Additional Systems","name":"Transom zincs","mode":"single"},{"section":"Engine Room — Additional Systems","name":"Shore power","mode":"single"},{"section":"Engine Room — Additional Systems","name":"Fresh water tank level","mode":"reading"},{"section":"Engine Room — Additional Systems","name":"Black water tank level","mode":"reading"},{"section":"Engine Room — Additional Systems","name":"STBD battery voltage","mode":"reading"},{"section":"Engine Room — Additional Systems","name":"PORT battery voltage","mode":"reading"},{"section":"Engine Room — Additional Systems","name":"House battery voltage","mode":"reading"},{"section":"Engine Room — Additional Systems","name":"Thruster battery voltage","mode":"reading"},{"section":"Bilge — Forward & Aft","name":"Forward bilge condition / water level","mode":"single"},{"section":"Bilge — Forward & Aft","name":"Forward bilge pump test","mode":"single"},{"section":"Bilge — Forward & Aft","name":"Forward bilge alarm test","mode":"single"},{"section":"Bilge — Forward & Aft","name":"Aft bilge condition / water level","mode":"single"},{"section":"Bilge — Forward & Aft","name":"Aft bilge pump test","mode":"single"},{"section":"Bilge — Forward & Aft","name":"Aft bilge alarm test","mode":"single"},{"section":"Salon & Galley","name":"Galley general condition","mode":"single"},{"section":"Salon & Galley","name":"Faucet and sink","mode":"single"},{"section":"Salon & Galley","name":"Fire extinguisher","mode":"single"},{"section":"Salon & Galley","name":"Overhead lights","mode":"single"},{"section":"Salon & Galley","name":"V-berth condition","mode":"single"},{"section":"Salon & Galley","name":"TV","mode":"single"},{"section":"Salon & Galley","name":"Stereo","mode":"single"},{"section":"Salon & Galley","name":"Microwave","mode":"single"},{"section":"Salon & Galley","name":"Refrigerator","mode":"single"},{"section":"Salon & Galley","name":"Sliding door","mode":"single"},{"section":"Helm & Navigation","name":"Dash and displays","mode":"single"},{"section":"Helm & Navigation","name":"Helm seat","mode":"single"},{"section":"Helm & Navigation","name":"Navigation lights","mode":"single"},{"section":"Helm & Navigation","name":"Simrad displays","mode":"single"},{"section":"Helm & Navigation","name":"Compass","mode":"single"},{"section":"Helm & Navigation","name":"Windlass","mode":"single"},{"section":"Helm & Navigation","name":"Anchor and chain","mode":"single"},{"section":"Helm & Navigation","name":"GPS","mode":"single"},{"section":"Helm & Navigation","name":"Depth sounder","mode":"single"},{"section":"Helm & Navigation","name":"Horn","mode":"single"},{"section":"Helm & Navigation","name":"Bilge switch","mode":"single"},{"section":"Helm & Navigation","name":"VHF radio","mode":"single"},{"section":"Helm & Navigation","name":"Engine blowers","mode":"single"},{"section":"Helm & Navigation","name":"Autopilot","mode":"single"},{"section":"Helm & Navigation","name":"Fire extinguisher","mode":"single"},{"section":"Helm & Navigation","name":"Windshield wipers","mode":"single"},{"section":"Helm & Navigation","name":"Windshield washer","mode":"single"},{"section":"Helm & Navigation","name":"Helm lights","mode":"single"},{"section":"Helm & Navigation","name":"Underwater lights","mode":"single"},{"section":"Helm & Navigation","name":"Stereo","mode":"single"},{"section":"Helm & Navigation","name":"Thruster","mode":"single"},{"section":"Cockpit & Exterior","name":"Cockpit seating","mode":"single"},{"section":"Cockpit & Exterior","name":"Cockpit table","mode":"single"},{"section":"Cockpit & Exterior","name":"Decking","mode":"single"},{"section":"Cockpit & Exterior","name":"Swim platform pump, fittings & operation","mode":"single"},{"section":"Cockpit & Exterior","name":"Swim ladder","mode":"single"},{"section":"Cockpit & Exterior","name":"Boarding gate","mode":"single"},{"section":"Cockpit & Exterior","name":"Gelcoat condition","mode":"single"},{"section":"Cockpit & Exterior","name":"Dock lines secured","mode":"single"},{"section":"Cockpit & Exterior","name":"Canvas secured","mode":"single"},{"section":"Safety Equipment","name":"Life jacket count / condition","mode":"reading"},{"section":"Safety Equipment","name":"Type IV throwable","mode":"single"},{"section":"Safety Equipment","name":"Flare kit condition & expiration","mode":"single"},{"section":"Safety Equipment","name":"Rules of the Road onboard","mode":"single"},{"section":"Head & Fresh Water","name":"Toilet / head function","mode":"single"},{"section":"Head & Fresh Water","name":"Shower and sump","mode":"single"},{"section":"Head & Fresh Water","name":"Head lights","mode":"single"},{"section":"Head & Fresh Water","name":"Faucet and sink","mode":"single"},{"section":"Head & Fresh Water","name":"Vanity condition","mode":"single"},{"section":"Air Conditioning & Water Heater","name":"Water heater","mode":"single"},{"section":"Air Conditioning & Water Heater","name":"HVAC cooling function","mode":"single"},{"section":"Air Conditioning & Water Heater","name":"HVAC heating function","mode":"single"},{"section":"Air Conditioning & Water Heater","name":"AC thru-hull valve / exercise","mode":"single"},{"section":"Air Conditioning & Water Heater","name":"AC raw-water strainer","mode":"single"}];
+const selectedInitialBoat=new URLSearchParams(location.search).get('boat')||localStorage.getItem('cy-fleet-selected-boat')||'Nauti Time';
+let selectedBoat=window.CY_FLEET_CHECKLISTS[selectedInitialBoat]?selectedInitialBoat:'Nauti Time';
+let data=window.CY_FLEET_CHECKLISTS[selectedBoat];
+const view=document.getElementById('sections');const count=document.getElementById('count');
+let STORAGE_KEY=selectedBoat==='Nauti Time'?'cy-nauti-demo-v2-revisions':'cy-fleet-pilot-'+selectedBoat+'-draft';
+const PREVIOUS_STORAGE_KEY='cy-nauti-demo-v1';
+let META_KEY=selectedBoat==='Nauti Time'?'cy-nauti-inspection-meta-v2':'cy-fleet-pilot-'+selectedBoat+'-meta';
+let saved={};
+try{
+ const raw=localStorage.getItem(STORAGE_KEY);
+ if(raw){const v=JSON.parse(raw);if(v && typeof v==='object' && !Array.isArray(v))saved=v;}
+ else {
+  const old=JSON.parse(localStorage.getItem(PREVIOUS_STORAGE_KEY)||'{}');
+  if(old && typeof old==='object'){
+   originalChecklist.forEach((item,oldIndex)=>{
+    const nextIndex=data.findIndex(newItem=>
+      (newItem.name===item.name && newItem.section===item.section) ||
+      (item.name==='Primary fuel filter condition' && newItem.name==='Primary & secondary fuel filter condition' && item.section===newItem.section) ||
+      (item.name==='Fuel filter' && item.section==='Generator' && newItem.name==='Primary & secondary fuel filter condition' && newItem.section==='Generator') ||
+      (item.name==='Engine room fire extinguisher' && newItem.name==='Engine room fire suppression system') ||
+      (item.name==='Simrad displays' && newItem.name==='Multifunction displays (MFDs)') ||
+      (item.name==='Compass' && newItem.name==='Magnetic compass') ||
+      (item.name==='Flare kit condition & expiration' && newItem.name==='Flare kit condition') ||
+      (item.name==='Rules of the Road onboard' && newItem.name==='Rules of the Road book onboard') ||
+      (item.name==='Engine blowers' && newItem.name==='Engine blowers') ||
+      (item.name==='Stereo' && newItem.name===(item.section==='Salon & Galley'?'Interior stereo':'Exterior stereo')) ||
+      (item.section==='Salon & Galley' && newItem.name===item.name && newItem.section.startsWith('Interior —')) ||
+      (item.section==='Head & Fresh Water' && newItem.name===item.name && newItem.section==='Interior — Heads & Fresh Water')
+    );
+    if(nextIndex>=0 && old[oldIndex])saved[nextIndex]=old[oldIndex];
+   });
+  }
+ }
+}catch(error){console.warn('Could not read saved checklist',error)}
+// Preserve existing Port hours; leave Starboard blank until its actual reading is supplied.
+if(saved[0] && typeof saved[0].reading==='string' && !saved[0].portReading){
+ saved[0].portReading=saved[0].reading;
+}
+let meta={};
+try{const v=JSON.parse(localStorage.getItem(META_KEY)||'{}');if(v && typeof v==='object')meta=v;}catch(error){console.warn('Could not read saved details',error)}
+function persistDraft(){
+ if(window.CY_ARCHIVE_EDIT_ID){document.getElementById('state').textContent='Editing saved report — click Save Notes Revision';return;}
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+  localStorage.setItem(META_KEY,JSON.stringify({inspectionDate:document.getElementById('date').value,inspector:document.getElementById('inspector').value,overallNotes:document.getElementById('overallNotes').value,updatedAt:new Date().toISOString()}));
+  document.getElementById('state').textContent='✓ Draft saved in this browser';
+ }catch(error){document.getElementById('state').textContent='Save failed — download JSON backup';console.error(error)}
+}
+function restoreMetadata(){
+ document.getElementById('date').value=String(meta.inspectionDate||'');
+ document.getElementById('inspector').value=String(meta.inspector||'');
+ document.getElementById('overallNotes').value=String(meta.overallNotes||'');
+}
+restoreMetadata();
+['date','inspector','overallNotes'].forEach(id=>{
+ const el=document.getElementById(id);el.addEventListener('input',persistDraft);el.addEventListener('change',persistDraft);
+});
+
+// Presentation-only capitalization; stored checklist IDs and JSON backup names stay unchanged.
+function titleCaseLabel(value){
+ const acronyms={ac:'AC',hvac:'HVAC',gps:'GPS',vhf:'VHF',rpm:'RPM',tv:'TV',mfd:'MFD',mfds:'MFDs',stbd:'STBD',dc:'DC',acdc:'AC/DC',iv:'IV'};
+ return String(value).replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g,word=>{
+  const lower=word.toLowerCase();
+  return Object.prototype.hasOwnProperty.call(acronyms,lower)?acronyms[lower]:word.charAt(0).toUpperCase()+word.slice(1).toLowerCase();
+ });
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+const missing=document.getElementById('fleetWarning');missing.hidden=data.length!==0;missing.textContent=data.length?'':'Checklist pending: no verified monthly inspection source for this yacht. Please do not use another yacht checklist without approval.';
+document.getElementById('generatePDF').disabled=!data.length;
+const sects=[...new Set(data.map(x=>x.section))];let i=0;
+view.innerHTML=sects.map(s=>{
+const rows=data.map((x,k)=>({...x,k})).filter(x=>x.section===s).map(x=>{i++;const a=saved[x.k]||{};let fields='';
+const selector=side=>`<label class="mini"><span>${side}</span><select data-k="${x.k}" data-side="${side}"><option value="">Select result</option><option ${a[side]==='Satisfactory'?'selected':''}>Satisfactory</option><option ${a[side]==='Not Satisfactory'?'selected':''}>Not Satisfactory</option><option ${a[side]==='N/A'?'selected':''}>N/A</option></select></label>`;
+const issueField=side=>{
+ const key=side==='Result'?'Result':side;
+ if(a[key]!=='Not Satisfactory')return '';
+ const notesKey='issue_'+key,priorityKey='priority_'+key;
+ return `<div class="finding"><div class="finding-heading">⚠ ${esc(side)} — Notes / Recommendations *</div><label>Describe the issue and recommended action (required)<textarea data-k="${x.k}" data-side="${notesKey}" rows="3" required placeholder="Describe the issue and recommended action (required)...">${esc(a[notesKey]||'')}</textarea></label><label>Priority<select data-k="${x.k}" data-side="${priorityKey}"><option ${!a[priorityKey]||a[priorityKey]==='Medium'?'selected':''}>Medium</option><option ${a[priorityKey]==='Low'?'selected':''}>Low</option><option ${a[priorityKey]==='High'?'selected':''}>High</option><option ${a[priorityKey]==='Critical'?'selected':''}>Critical</option></select></label></div>`;
+};
+if(x.mode==='dual')fields=selector('Port')+selector('STBD')+issueField('Port')+issueField('STBD');
+else if(x.mode==='dualReading')fields=`<label class="mini"><span>Port Hours</span><input data-k="${x.k}" data-side="portReading" inputmode="decimal" placeholder="Port hours" value="${esc(a.portReading||'')}"></label><label class="mini"><span>Starboard Hours</span><input data-k="${x.k}" data-side="stbdReading" inputmode="decimal" placeholder="Starboard hours" value="${esc(a.stbdReading||'')}"></label>`;
+else if(x.mode==='reading')fields=`<label class="mini"><span>Reading / value</span><input data-k="${x.k}" data-side="reading" placeholder="Record reading" value="${esc(a.reading||'')}"></label>`;
+else fields=selector('Result')+issueField('Result');
+return `<div class="item"><div class="itemheader"><strong><span class="num">${String(i).padStart(2,'0')}</span>${esc(titleCaseLabel(x.name))}</strong>${x.mode==='dual'||x.mode==='dualReading'?'<small>Port / STBD</small>':''}</div><div class="fields">${fields}</div><details><summary>+ Observation / notes</summary><textarea data-k="${x.k}" data-side="notes" rows="2" placeholder="Record details or findings">${esc(a.notes||'')}</textarea></details></div>`;
+}).join('');return `<section class="section"><div class="section-title"><h2>${esc(titleCaseLabel(s))}</h2><span>${data.filter(x=>x.section===s).length} Checkpoints</span></div>${rows}</section>`;
+}).join('');count.textContent=`${data.length} active checkpoints • Printable checklist`;
+}
+view.addEventListener('input',save);view.addEventListener('change',e=>{save(e);if(e.target.matches('select[data-side=Port],select[data-side=STBD],select[data-side=Result]'))render();});
+function save(e){const t=e.target,k=t.dataset.k,side=t.dataset.side;if(k===undefined)return;saved[k]??={};saved[k][side]=t.value;persistDraft();}
+function exportJSON(){const blob=new Blob([JSON.stringify({boat:selectedBoat,status:'STANDALONE DRAFT',inspectionDate:document.getElementById('date').value,inspector:document.getElementById('inspector').value,overallNotes:document.getElementById('overallNotes').value,checkpoints:data.map((x,i)=>({...x,number:i+1,...(saved[i]||{})}))},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Nauti_Time_Inspection_V3_Draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.getElementById('export').addEventListener('click',exportJSON);
+document.getElementById('saveDraft').addEventListener('click',()=>{persistDraft();alert('Inspection draft saved in this browser. For backup or use on another device, click Download Backup JSON.');});
+document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const v=JSON.parse(await file.text());
+  if(v.boat!==selectedBoat||!Array.isArray(v.checkpoints))throw Error('This backup belongs to a different yacht.');
+  if(!confirm('Import this '+selectedBoat+' backup? It will replace the current local draft.'))return;
+  const restored={};
+  for(const item of v.checkpoints){
+   const oldIndex=originalChecklist.findIndex(y=>y.name===item.name && y.section===item.section);
+   const newIndex=data.findIndex(y=>y.name===item.name && y.section===item.section);
+   const targetIndex=newIndex>=0?newIndex:(oldIndex>=0?data.findIndex(y=>{
+    const q=originalChecklist[oldIndex];
+    return (y.name===q.name && (y.section===q.section || q.section==='Salon & Galley'&&y.section.startsWith('Interior') || q.section==='Head & Fresh Water'&&y.section==='Interior — Heads & Fresh Water')) ||
+      (q.name==='Primary fuel filter condition'&&y.name==='Primary & secondary fuel filter condition'&&y.section===q.section)||
+      (q.name==='Fuel filter'&&q.section==='Generator'&&y.name==='Primary & secondary fuel filter condition'&&y.section==='Generator')||
+      (q.name==='Engine room fire extinguisher'&&y.name==='Engine room fire suppression system')||
+      (q.name==='Simrad displays'&&y.name==='Multifunction displays (MFDs)')||
+      (q.name==='Compass'&&y.name==='Magnetic compass')||
+      (q.name==='Flare kit condition & expiration'&&y.name==='Flare kit condition')||
+      (q.name==='Rules of the Road onboard'&&y.name==='Rules of the Road book onboard')||
+      (q.name==='Engine blowers'&&y.name==='Engine blowers')||
+      (q.name==='Stereo'&&y.name===(q.section==='Salon & Galley'?'Interior stereo':'Exterior stereo'));
+   }): -1);
+   if(targetIndex<0)continue;
+   restored[targetIndex]={};
+   for(const field of ['Port','STBD','Result','reading','portReading','stbdReading','notes','issue_Port','issue_STBD','issue_Result','priority_Port','priority_STBD','priority_Result'])if(typeof item[field]==='string')restored[targetIndex][field]=item[field];
+  }
+  if(restored[0] && restored[0].reading && !restored[0].portReading){restored[0].portReading=restored[0].reading;}
+  saved=restored;
+  document.getElementById('date').value=String(v.inspectionDate||'');
+  document.getElementById('inspector').value=String(v.inspector||'');
+  document.getElementById('overallNotes').value=String(v.overallNotes||'');
+  persistDraft();render();alert(selectedBoat+' draft restored successfully.');
+ }catch(error){alert('Import failed: '+error.message)}finally{e.target.value=''}
+});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Clear the saved inspection draft, inspector, date and notes from this browser? Download a JSON backup first if needed.')){localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(META_KEY);location.reload()}});
+function validateFindings(){
+ for(let k=0;k<data.length;k++){
+  const a=saved[k]||{};
+  for(const side of (data[k].mode==='dual'?['Port','STBD']:data[k].mode==='single'?['Result']:[])){
+   if(a[side]==='Not Satisfactory'&&!String(a['issue_'+side]||'').trim()){
+    const target=view.querySelector(`textarea[data-k="${k}"][data-side="issue_${side}"]`);
+    target?.scrollIntoView({behavior:'smooth',block:'center'});target?.focus();
+    alert('Please describe the issue and recommended action for '+data[k].name+' ('+side+') before printing.');
+    return false;
+   }
+  }
+ }
+ return true;
+}
+function prepareReport(){if(!validateFindings())return false;buildCompactPrint();persistDraft();return true;}
+// V4.5: Native Android/desktop print; real PDF share/save on iOS. No new window, iframe,
+// async PDF generation or synthetic download: the browser owns Save as PDF.
+// Keep window.print() inside the original user activation / tap.
+// V4.5: Real downloadable/shareable PDF for iOS, with native Android print preserved.
+function createNautiPdfBlob() {
+  const W=612,H=792, ML=29, MR=29, BOTTOM=29;
+  const enc=new TextEncoder();
+  const ascii=s=>enc.encode(String(s));
+  const parts=[], offsets=[0];
+  function pushObject(str, bytes) { parts.push({str,bytes}); return parts.length; }
+  const catalogId=pushObject(null), pagesId=pushObject(null);
+  const fontR=pushObject('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  const fontB=pushObject('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+  const img=document.querySelector('.cy-company-logo');
+  let imageId=0;
+  const src=img?.getAttribute('src')||'';
+  if (src.startsWith('data:image/jpeg;base64,')) {
+    const raw=atob(src.slice(src.indexOf(',')+1));
+    const b=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)b[i]=raw.charCodeAt(i);
+    imageId=pushObject(null,b);
+  }
+  const pages=[];
+  let cmds=[], y=0;
+  const toLatin=s=>String(s??'').replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,'-').replace(/[\u2022]/g,'-').replace(/[\u00a0]/g,' ').replace(/[^\x20-\x7E]/g,'?');
+  const q=s=>toLatin(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const txt=(s,x,baseline,size=7,bold=false,color='0 0 0')=>cmds.push(`BT /${bold?'FB':'FR'} ${size} Tf ${color} rg 1 0 0 1 ${x.toFixed(2)} ${baseline.toFixed(2)} Tm (${q(s)}) Tj ET`);
+  const line=(x1,y1,x2,y2,width=.35,color='.78 .78 .78')=>cmds.push(`${color} RG ${width} w ${x1} ${y1.toFixed(2)} m ${x2} ${y2.toFixed(2)} l S`);
+  const fillRect=(x,y,w,h,color)=>cmds.push(`${color} rg ${x} ${y.toFixed(2)} ${w} ${h.toFixed(2)} re f`);
+  const clean=s=>toLatin(s).replace(/\s+/g,' ').trim();
+  const maxChars=(width,size=7)=>Math.max(5,Math.floor(width/(size*.48)));
+  const wrap=(value,width,size=7)=>{
+    const out=[];const cap=maxChars(width,size);
+    for(const paragraph of String(value??'').split(/\n/)){
+      let current='';
+      for(const word0 of clean(paragraph).split(' ')){
+        if(!word0)continue;
+        let word=word0;
+        while(word.length>cap){if(current){out.push(current);current=''}out.push(word.slice(0,cap));word=word.slice(cap)}
+        if(!word)continue;
+        if(current && (current+' '+word).length>cap){out.push(current);current=word}else current=current?current+' '+word:word;
+      }
+      if(current)out.push(current);
+    }
+    return out.length?out:[''];
+  };
+  const allPages=[];
+  function addPage(){
+    if(cmds.length){allPages.push(cmds.join('\n'));}
+    cmds=[];
+    if(imageId){cmds.push(`q 185 0 0 33 ${ML} ${H-63} cm /Logo Do Q`)}
+    else {fillRect(ML,H-60,192,29,'0.1 0.1 0.1');txt('COMBINED YACHTING INC.',ML+8,H-42,12,true,'1 1 1');fillRect(ML+7,H-56,175,3,'.85 .09 .19')}
+    txt(selectedBoat.toUpperCase()+' - MONTHLY INSPECTION',390,H-41,7,false,'.33 .33 .33');
+    line(ML,H-66,W-MR,H-66,1.2,'.73 .12 .23');
+    y=H-77;
+  }
+  const ensure=h=>{if(y-h<BOTTOM) addPage()};
+  const writeWrapped=(value,x,width,size=7,bold=false,gap=9)=>{
+    const v=wrap(value,width,size);ensure(v.length*gap);
+    for(const t of v){txt(t,x,y-7,size,bold);y-=gap}
+  };
+  addPage();
+  txt('MONTHLY YACHT INSPECTION REPORT',ML,y-12,13,true);y-=22;
+  const date=clean(document.getElementById('date').value)||'Not Entered';
+  const inspector=clean(document.getElementById('inspector').value)||'Not Entered';
+  const completed=data.reduce((n,x,i)=>{const a=saved[i]||{};return n+(x.mode==='dual'?!!(a.Port&&a.STBD):x.mode==='dualReading'?!!(clean(a.portReading)&&clean(a.stbdReading)):x.mode==='reading'?!!clean(a.reading):!!a.Result)},0);
+  const findings=[];
+  data.forEach((x,i)=>{const a=saved[i]||{};for(const side of x.mode==='dual'?['Port','STBD']:x.mode==='single'?['Result']:[]){if(a[side]==='Not Satisfactory')findings.push({number:i+1,name:titleCaseLabel(x.name),side,priority:a['priority_'+side]||'Medium',issue:a['issue_'+side]||'Recommendation Pending'})}});
+  txt(`Boat: ${selectedBoat}    Date: ${date}    Inspector: ${inspector}`,ML,y-7,7.4,true);y-=12;
+  txt(`Checkpoints: ${data.length}    Completed: ${completed}    Findings: ${findings.length}`,ML,y-7,7.2);y-=13;
+  line(ML,y,W-MR,y,.6,'.42 .42 .42');y-=13;
+  txt('Findings & Recommendations',ML,y-8,9.2,true);y-=15;
+  if(!findings.length){txt('No Not Satisfactory findings recorded.',ML+7,y-7,7.2);y-=13;}
+  for(const f of findings){
+    const hdr=`#${f.number} ${f.name} - ${f.side==='Result'?'Inspection':f.side} - ${f.priority} Priority`;
+    const note=wrap(f.issue,W-2*ML-22,7.1);
+    ensure(17+note.length*9);
+    fillRect(ML,y-(14+note.length*9),2,12+note.length*9,'.77 .12 .22');
+    txt(hdr,ML+8,y-8,7.5,true);y-=12;
+    for(const v of note){txt(v,ML+9,y-7,7.1);y-=9}
+    y-=4;
+  }
+  const groups=[...new Set(data.map(x=>x.section))];
+  const col=[ML,ML+25,ML+245,ML+327,ML+409,W-MR];
+  function headers(){
+    fillRect(ML,y-15,W-ML-MR,15,'.94 .94 .94');
+    txt('#',col[0]+3,y-10,6.8,true);txt('INSPECTION ITEM',col[1]+4,y-10,6.8,true);
+    txt('PORT / RESULT',col[2]+4,y-10,6.2,true);txt('STARBOARD',col[3]+4,y-10,6.2,true);
+    txt('NOTES / RECOMMENDATIONS',col[4]+4,y-10,6.1,true);
+    y-=16;line(ML,y,W-MR,y,.35);
+  }
+  for(const group of groups){
+    const ids=data.map((x,i)=>x.section===group?i:-1).filter(i=>i>=0);
+    ensure(40);
+    line(ML,y,W-MR,y,.5,'.45 .45 .45');
+    txt(`${titleCaseLabel(group)} - ${ids.length} Checkpoints`,ML+3,y-11,8.1,true);y-=17;
+    headers();
+    for(const i of ids){
+      const x=data[i],a=saved[i]||{};
+      const result=s=>s||'-';
+      const p=x.mode==='dual'?result(a.Port):x.mode==='dualReading'?result(a.portReading):x.mode==='reading'?result(a.reading):result(a.Result);
+      const st=x.mode==='dual'?result(a.STBD):x.mode==='dualReading'?result(a.stbdReading):'';
+      const remarks=[];
+      for(const side of x.mode==='dual'?['Port','STBD']:x.mode==='single'?['Result']:[]){if(a[side]==='Not Satisfactory')remarks.push(`${side==='Result'?'Issue':side}: ${a['issue_'+side]||'Recommendation Pending'}`)}
+      if(a.notes)remarks.push(a.notes);
+      const columns=[wrap(titleCaseLabel(x.name),212,6.8),wrap(p,73,6.8),wrap(st,73,6.8),wrap(remarks.join(' | '),136,6.6)];
+      const n=Math.max(...columns.map(z=>z.length));
+      const ht=Math.max(13,n*8.2+5);
+      if(y-ht<BOTTOM){addPage();txt(`${titleCaseLabel(group)} (Continued)`,ML+3,y-10,8.1,true);y-=17;headers()}
+      for(let z=0;z<n;z++){
+        const base=y-9-z*8.2;
+        if(z===0)txt(String(i+1).padStart(2,'0'),col[0]+3,base,6.8);
+        const xx=[col[1]+4,col[2]+4,col[3]+4,col[4]+4];
+        for(let c=0;c<4;c++)if(columns[c][z])txt(columns[c][z],xx[c],base,c===3?6.6:6.8,false,(c===1||c===2)&&columns[c][z]==='Not Satisfactory'?'.67 .1 .19':'0 0 0');
+      }
+      y-=ht;line(ML,y,W-MR,y,.3,'.78 .78 .78');
+    }
+    y-=10;
+  }
+  const overall=document.getElementById('overallNotes');
+  if(overall && clean(overall.value)){
+    ensure(30);txt('Additional Notes',ML,y-9,8.6,true);y-=16;writeWrapped(overall.value,ML+5,W-2*ML-10,7.2);
+  }
+  if(cmds.length)allPages.push(cmds.join('\n'));
+  for(const stream of allPages){
+    const bytes=ascii(stream);
+    const sid=pushObject(null,bytes);
+    const pid=pushObject(null);
+    pages.push({sid,pid});
+  }
+  function bodyFor(id){
+    if(id===catalogId)return `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+    if(id===pagesId)return `<< /Type /Pages /Kids [${pages.map(p=>p.pid+' 0 R').join(' ')}] /Count ${pages.length} >>`;
+    if(id===imageId && imageId)return `<< /Type /XObject /Subtype /Image /Width 474 /Height 86 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${parts[id-1].bytes.length} >>`;
+    const pp=pages.find(p=>p.pid===id);
+    if(pp)return `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /FR ${fontR} 0 R /FB ${fontB} 0 R >> ${imageId?`/XObject << /Logo ${imageId} 0 R >>`:''} >> /Contents ${pp.sid} 0 R >>`;
+    return `<< /Length ${parts[id-1].bytes.length} >>`;
+  }
+  const blocks=[ascii('%PDF-1.4\n')];let cursor=blocks[0].length;
+  const put=b=>{blocks.push(b);cursor+=b.length};
+  for(let id=1;id<=parts.length;id++){
+    offsets[id]=cursor;put(ascii(`${id} 0 obj\n`));
+    const p=parts[id-1];
+    if(p.bytes){put(ascii(bodyFor(id)+'\nstream\n'));put(p.bytes);put(ascii('\nendstream\n'))}
+    else put(ascii(p.str||bodyFor(id)));
+    put(ascii('\nendobj\n'));
+  }
+  const xref=cursor;
+  put(ascii(`xref\n0 ${parts.length+1}\n0000000000 65535 f \n`));
+  for(let id=1;id<=parts.length;id++)put(ascii(String(offsets[id]).padStart(10,'0')+' 00000 n \n'));
+  put(ascii(`trailer\n<< /Size ${parts.length+1} /Root ${catalogId} 0 R >>\nstartxref\n${xref}\n%%EOF`));
+  return new Blob(blocks,{type:'application/pdf'});
+}
+function isIOSDevice(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)}
+async function iosSaveNautiPdf(){
+  if(!prepareReport())return;
+  const pdf=createNautiPdfBlob();
+  const date=(document.getElementById('date').value||'Inspection');
+  const name=`${selectedBoat.replace(/[^A-Za-z0-9]+/g,"_")}_Monthly_Inspection_${date}.pdf`;
+  const file=new File([pdf],name,{type:'application/pdf'});
+  // iOS Safari: native share sheet can save an actual PDF in Files.
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    try {await navigator.share({files:[file],title:selectedBoat+' Inspection PDF'});return}
+    catch(e){if(e.name==='AbortError')return;console.warn('iOS file sharing failed',e)}
+  }
+  // Fallback: open an actual PDF; iOS Share > Save to Files from preview.
+  const url=URL.createObjectURL(pdf);
+  const link=document.createElement('a');
+  link.href=url;link.target='_blank';link.rel='noopener';link.download=name;
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+  alert('If the PDF opens in Safari, tap Share and choose Save to Files.');
+}
+
+function generatePdfForDevice(){
+ if(isIOSDevice()){iosSaveNautiPdf();return;}
+ if(!prepareReport())return;
+ closeReportPreview();
+ setMenu(false);
+ document.title=selectedBoat+' - Monthly Yacht Inspection Report';
+ if(typeof window.print === 'function'){
+  try { window.print(); }
+  catch(error) { console.error('Print is unavailable:',error); alert('Please use your browser menu > Print > Save as PDF.'); }
+ } else {
+  alert('Please use your browser menu > Print > Save as PDF.');
+ }
+}
+document.getElementById('generatePDF').addEventListener('click',generatePdfForDevice);
+document.getElementById('print').addEventListener('click',generatePdfForDevice);
+document.getElementById('menuPreview').addEventListener('click',()=>document.getElementById('previewReport').click());
+document.getElementById('previewReport').addEventListener('click',()=>{
+ if(!prepareReport())return;
+ const css=Array.from(document.querySelectorAll('style')).map(x=>x.textContent).join('\n').replace(/@media\s+print\s*\{/g,'@media all{');
+ const report=document.getElementById('printCompact').outerHTML;
+ const preview=document.getElementById('reportPreviewFrame');
+ preview.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'\nhtml,body{background:#fff!important;margin:0!important;}#printCompact{display:block!important;max-width:none!important;padding:14px!important;}</style></head><body>'+report+'</body></html>';
+ document.getElementById('reportPreview').hidden=false;
+ document.body.classList.add('preview-open');
+});
+function closeReportPreview(){document.getElementById('reportPreview').hidden=true;document.body.classList.remove('preview-open');}
+document.getElementById('closePreview').addEventListener('click',closeReportPreview);
+document.getElementById('previewPrint').addEventListener('click',generatePdfForDevice);
+document.getElementById('reportPreview').addEventListener('click',e=>{if(e.target.id==='reportPreview')closeReportPreview();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReportPreview();});
+
+function buildCompactPrint(){
+ const report=document.getElementById('printCompact');
+ const groupNames=[...new Set(data.map(x=>x.section))];
+ const result=v=>v==='Satisfactory'?'Satisfactory':v==='Not Satisfactory'?'<span class="not-sat">Not Satisfactory</span>':v==='N/A'?'N/A':'—';
+ const asText=(v)=>esc(String(v||'').trim());
+ const notesFor=(x,i)=>{
+  const a=saved[i]||{};
+  const notes=[];
+  const sides=x.mode==='dual'?['Port','STBD']:x.mode==='single'?['Result']:[];
+  for(const side of sides){
+   if(a[side]==='Not Satisfactory'){
+    const value=String(a['issue_'+side]||'').trim()||'Action / recommendation pending';
+    notes.push(`<div><strong>${side==='Result'?'Issue':side}:</strong> ${asText(value)}</div>`);
+   }
+  }
+  if(String(a.notes||'').trim())notes.push(`<div>${asText(a.notes)}</div>`);
+  return notes.join('');
+ };
+ const row=(x,i)=>{
+  const a=saved[i]||{};
+  const first=x.mode==='dual'?result(a.Port):x.mode==='dualReading'?asText(a.portReading||'—'):x.mode==='single'?result(a.Result):asText(a.reading||'—');
+  const second=x.mode==='dual'?result(a.STBD):x.mode==='dualReading'?asText(a.stbdReading||'—'):'&nbsp;';
+  return `<tr><td class="n">${i+1}</td><td>${asText(titleCaseLabel(x.name))}</td><td>${first}</td><td>${second}</td><td class="notes">${notesFor(x,i)}</td></tr>`;
+ };
+ const sections=groupNames.map(g=>{
+  const ids=data.map((x,i)=>x.section===g?i:-1).filter(i=>i!==-1);
+  return `<section class="print-section"><h2>${asText(titleCaseLabel(g))} · ${ids.length} Checkpoints</h2><table><colgroup><col style="width:4.5%"><col style="width:39%"><col style="width:14%"><col style="width:14%"><col style="width:28.5%"></colgroup><thead><tr><th>#</th><th>Inspection Item</th><th>Port / Result</th><th>Starboard</th><th>Notes / Recommendations</th></tr></thead><tbody>${ids.map(i=>row(data[i],i)).join('')}</tbody></table></section>`;
+ }).join('');
+ const findings=[];
+ data.forEach((x,i)=>{
+  const a=saved[i]||{};
+  for(const side of (x.mode==='dual'?['Port','STBD']:x.mode==='single'?['Result']:[])){
+   if(a[side]==='Not Satisfactory'){
+    const label=side==='Result'?'':` · ${side}`;
+    const priority=asText(a['priority_'+side]||'Medium');
+    const issue=asText(a['issue_'+side]||'Action / recommendation pending');
+    findings.push(`<div class="finding-line"><strong>#${i+1} ${asText(titleCaseLabel(x.name))}${label} <span class="priority">· ${priority} priority</span></strong><div>${issue}</div></div>`);
+   }
+  }
+ });
+ const overall=String(document.getElementById('overallNotes').value||'').trim();
+ const completed=data.reduce((n,x,i)=>{const a=saved[i]||{};return n+((x.mode==='dual'?Boolean(a.Port&&a.STBD):x.mode==='dualReading'?Boolean(String(a.portReading||'').trim()&&String(a.stbdReading||'').trim()):x.mode==='reading'?Boolean(String(a.reading||'').trim()):Boolean(a.Result))?1:0)},0);
+ const pendingNotes=data.some((x,i)=>{const a=saved[i]||{};return (x.mode==='dual'?['Port','STBD']:x.mode==='single'?['Result']:[]).some(side=>a[side]==='Not Satisfactory'&&!String(a['issue_'+side]||'').trim())});
+ const overallHTML=overall?`<div class="finding-line"><strong>Overall Recommendations</strong><div>${asText(overall)}</div></div>`:'';
+ report.innerHTML=`<header class="print-head"><div><img class="cy-company-logo" src="data:image/jpeg;base64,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" alt="Combined Yachting Inc."></div><div class="sub">${esc(selectedBoat.toUpperCase())} · MONTHLY INSPECTION</div></header><h1>Monthly Yacht Inspection Report</h1><div class="print-meta"><span><strong>Boat / Job:</strong> ${asText(selectedBoat)}</span><span><strong>Inspection Date:</strong> ${asText(document.getElementById('date').value||'Not entered')}</span><span><strong>Inspected By:</strong> ${asText(document.getElementById('inspector').value||'Not entered')}</span></div><div class="print-stats"><span>Applicable Items: <strong>${data.length}</strong></span><span>Completed: <strong>${completed}</strong></span><span>Findings Requiring Attention: <strong>${findings.length}</strong></span></div><section class="print-findings"><h2>Findings &amp; Recommendations</h2>${findings.length?findings.join(''):'<div style="font-size:7.8pt;padding:4px 0">No Not Satisfactory Findings Recorded.</div>'}${overallHTML}</section>${sections}<div class="print-footer">Combined Yachting Inc. · ${esc(selectedBoat)} Monthly Yacht Inspection</div>`;
+}
+const menuToggle=document.getElementById('menuToggle');
+const actionMenu=document.getElementById('actionMenu');
+const menuBackdrop=document.getElementById('menuBackdrop');
+function setMenu(open){actionMenu.hidden=!open;menuBackdrop.hidden=!open;menuToggle.setAttribute('aria-expanded',String(open));}
+menuToggle.addEventListener('click',()=>setMenu(actionMenu.hidden));
+document.getElementById('menuClose').addEventListener('click',()=>setMenu(false));
+menuBackdrop.addEventListener('click',()=>setMenu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+actionMenu.querySelectorAll('button').forEach(b=>{if(b.id!=='menuClose'&&b.id!=='menuToggle')b.addEventListener('click',()=>setMenu(false))});
+window.addEventListener('beforeprint',buildCompactPrint);
+render();
+
+// FLEET PILOT ADDITION: all original Nauti Time PDF build/export paths above are preserved.
+const PROFILES=window.CY_FLEET_PROFILES||{};
+function getFleetTemplates(){try{return JSON.parse(localStorage.getItem('cy-fleet-custom-templates')||'{}')}catch{return {}}}
+function storeFleetTemplates(x){localStorage.setItem('cy-fleet-custom-templates',JSON.stringify(x))}
+Object.assign(window.CY_FLEET_CHECKLISTS,getFleetTemplates());
+const fleetSelect=document.getElementById('fleetBoatSelect');
+function fleetSync(){
+  fleetSelect.innerHTML=Object.keys(window.CY_FLEET_CHECKLISTS).map(b=>'<option value="'+esc(b)+'" '+(b===selectedBoat?'selected':'')+'>'+esc(b)+'</option>').join('');
+  document.getElementById('fleetCopyBoat').innerHTML=Object.keys(window.CY_FLEET_CHECKLISTS).filter(b=>window.CY_FLEET_CHECKLISTS[b].length).map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
+  document.getElementById('fleetTitle').textContent=selectedBoat+' — Monthly Inspection';
+  document.getElementById('fleetYacht').value=selectedBoat;
+  document.title=selectedBoat+' | Combined Yachting Monthly Inspection';
+  document.getElementById('fleetProfile').innerHTML='<strong>'+esc(selectedBoat)+'</strong><span>'+esc(PROFILES[selectedBoat]?.model||'Custom yacht')+'</span><span>'+data.length+' inspection checkpoints</span>';
+  const previewHeading=document.querySelector('.report-preview-head strong');if(previewHeading)previewHeading.textContent=selectedBoat+' — Monthly Inspection Preview';
+}
+fleetSelect.addEventListener('change',()=>{localStorage.setItem('cy-fleet-selected-boat',fleetSelect.value);location.reload()});
+document.getElementById('fleetReturn').addEventListener('click',()=>location.href='./fleet-dashboard.html');
+function fleetOpenSettings(open){document.getElementById('fleetSettingsPane').hidden=!open;if(open)document.getElementById('fleetTemplateJson').value=JSON.stringify(data,null,2)}
+document.getElementById('fleetSettings').addEventListener('click',()=>fleetOpenSettings(true));
+document.getElementById('fleetCloseSettings').addEventListener('click',()=>fleetOpenSettings(false));
+document.getElementById('fleetAddBoat').addEventListener('click',()=>{
+ const name=document.getElementById('fleetNewBoat').value.trim();if(!name||name.length>80)return alert('Enter a boat name (1–80 characters).');
+ if(window.CY_FLEET_CHECKLISTS[name])return alert('This yacht already exists.');
+ const source=document.getElementById('fleetCopyBoat').value;
+ if(!confirm('Create '+name+' using a COPY of '+source+' checklist? Checkpoints must be reviewed for this yacht.'))return;
+ const templates=getFleetTemplates();templates[name]=JSON.parse(JSON.stringify(window.CY_FLEET_CHECKLISTS[source]));storeFleetTemplates(templates);
+ localStorage.setItem('cy-fleet-selected-boat',name);location.reload();
+});
+document.getElementById('fleetApplyTemplate').addEventListener('click',()=>{
+ try{
+  const next=JSON.parse(document.getElementById('fleetTemplateJson').value);
+  if(!Array.isArray(next)||next.length>500||!next.every(x=>typeof x.name==='string'&&x.name&&typeof x.section==='string'&&['dual','single','reading','dualReading'].includes(x.mode)))throw Error('Required array of {section, name, mode}. Maximum 500 checkpoints.');
+  if(!confirm('This changes the selected yacht checklist on THIS BROWSER only. Existing indexed draft answers may no longer match. Export a backup first. Continue?'))return;
+  const templates=getFleetTemplates();templates[selectedBoat]=next.map(x=>({section:x.section,name:x.name,mode:x.mode,sourceNumber:x.sourceNumber??null}));storeFleetTemplates(templates);location.reload();
+ }catch(e){alert('Invalid template JSON: '+e.message)}
+});
+document.getElementById('fleetDownloadTemplate').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({boat:selectedBoat,checklist:data},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=selectedBoat.replace(/[^a-z0-9]+/gi,'_')+'_monthly_template.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+});
+fleetSync();
+</script><script id="fleet-history-v2-script">
+// Local pilot only: archived snapshots and notes-only revisions. Does not change original PDF generator.
+(()=>{
+ const HISTORY_KEY='cy-fleet-pilot-v2-history-'+selectedBoat;
+ const getHistory=()=>{try{const v=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}};
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const $=id=>document.getElementById(id);
+ const safe=x=>esc(String(x??''));
+ const isNotesField=side=>side==='notes'||/^issue_/.test(side)||/^priority_/.test(side);
+ const stamp=()=>new Date().toISOString();
+ const activeInputs=()=>view.querySelectorAll('[data-k][data-side]');
+ const getMeta=()=>({inspectionDate:$('date').value,inspector:$('inspector').value,overallNotes:$('overallNotes').value});
+ let opened=null;
+ function refreshHistory(){
+  const rows=getHistory();
+  $('fleetHistoryList').innerHTML=rows.length?rows.slice().reverse().map(r=>`<div class="fleet-history-row"><div><strong>${safe(r.inspectionDate||'Undated')} · ${safe(r.inspector||'Inspector not entered')}</strong><p>Saved ${safe(new Date(r.createdAt).toLocaleString())} · ${r.revisions?.length||0} notes revisions · ${r.completedCount||0}/${r.checklist?.length||0} recorded</p></div><button type="button" data-open-record="${safe(r.id)}">Edit Notes / View PDF</button></div>`).join(''):'<p style="color:#adc2d7;font-size:13px">No saved inspection reports yet for this boat.</p>';
+ }
+ function valuesCount(){return data.filter((x,i)=>Object.entries(saved[i]||{}).some(([k,v])=>['Port','STBD','Result','reading','portReading','stbdReading'].includes(k)&&String(v).trim())).length}
+ $('fleetSaveRecord').addEventListener('click',()=>{
+  if(opened)return alert('Return to your draft before saving a new inspection.');
+  if(!data.length)return alert('This yacht has no approved inspection checklist yet.');
+  if(!$('date').value||!$('inspector').value.trim())return alert('Enter an inspection date and inspector before saving.');
+  if(!valuesCount())return alert('Enter at least one checklist result before saving a report.');
+  if(!validateFindings())return;
+  const count=valuesCount(),total=data.length;
+  if(!confirm('Save this '+selectedBoat+' inspection to LOCAL browser history ('+count+'/'+total+' checkpoints recorded)? Original current draft stays intact.'))return;
+  const record={id:(crypto.randomUUID?.()||('report-'+Date.now()+'-'+Math.random().toString(36).slice(2))),boat:selectedBoat,...getMeta(),createdAt:stamp(),updatedAt:stamp(),completedCount:count,checklist:clone(data),answers:clone(saved),revisions:[]};
+  try{const rows=getHistory();rows.push(record);localStorage.setItem(HISTORY_KEY,JSON.stringify(rows));refreshHistory();alert('Saved to local inspection history. Use Edit Notes / View PDF to revise notes later.')}catch(e){alert('Unable to save local inspection history (browser storage full or blocked). Download Backup JSON instead.');}
+ });
+ $('fleetHistoryList').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-open-record]');if(!btn)return;
+  const record=getHistory().find(x=>x.id===btn.dataset.openRecord);if(!record)return;
+  if(record.boat!==selectedBoat)return;
+  // Use the saved checklist snapshot to protect alignment if templates change after a report.
+  opened=clone(record);window.CY_ARCHIVE_EDIT_ID=opened.id;
+  data=clone(record.checklist);saved=clone(record.answers);$('date').value=record.inspectionDate||'';$('inspector').value=record.inspector||'';$('overallNotes').value=record.overallNotes||'';
+  render();
+  activeInputs().forEach(el=>{if(!isNotesField(el.dataset.side))el.disabled=true;});
+  $('date').disabled=true;$('inspector').disabled=true;$('fleetBoatSelect').disabled=true;
+  $('fleetArchiveMode').hidden=false;$('fleetArchiveMode').textContent='Editing notes on saved '+selectedBoat+' inspection ('+record.inspectionDate+'). Original results are locked. Save a revision before generating the corrected PDF. Revisions stay in this browser only.';
+  $('fleetArchiveActions').hidden=false;$('fleetSaveRecord').disabled=true;$('fleetSettings').disabled=true;
+  $('fleetHistoryPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  $('state').textContent='Edit Notes mode — results locked';
+ });
+ $('fleetSaveRevision').addEventListener('click',()=>{
+  if(!opened)return;
+  if(!validateFindings())return;
+  const rows=getHistory(),i=rows.findIndex(r=>r.id===opened.id);if(i<0)return alert('Saved inspection not found.');
+  const rec=rows[i];
+  // Explicitly copy only notes/priority. Reject changes to original numeric and checkbox results.
+  const changes=[];let count=0;
+  data.forEach((item,index)=>{
+   const old=rec.answers[index]||{};const now=saved[index]||{};
+   for(const field of new Set([...Object.keys(old),...Object.keys(now)].filter(isNotesField))){
+    const before=String(old[field]||''),after=String(now[field]||'');
+    if(before!==after){changes.push({checkpoint:index+1,name:item.name,field,before,after});(rec.answers[index]??={})[field]=after;count++}
+   }
+  });
+  const prior=String(rec.overallNotes||''),next=$('overallNotes').value;
+  if(prior!==next){changes.push({field:'overallNotes',before:prior,after:next});rec.overallNotes=next;count++}
+  if(!count)return alert('No notes have changed.');
+  rec.revisions??=[];rec.revisions.push({changedAt:stamp(),changes});rec.updatedAt=stamp();
+  try{localStorage.setItem(HISTORY_KEY,JSON.stringify(rows));opened=clone(rec);refreshHistory();$('state').textContent='✓ Notes revision saved · PDF can be regenerated';alert('Saved '+count+' notes changes. You can now Preview or Generate the corrected PDF.')}catch(e){alert('Unable to save revision. Please export a backup JSON.');}
+ });
+ $('fleetBackDraft').addEventListener('click',()=>{if(confirm('Return to current inspection draft? Unsaved notes edits on this archived report will be discarded.'))location.reload()});
+ refreshHistory();
+})();
+</script></body></html>

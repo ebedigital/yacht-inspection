@@ -1,0 +1,84 @@
+// Nauti Time: compact, draft-friendly print preview. No Firebase writes.
+function cyNautiCompactPDF(preview=false){
+  const selected=$('boat')?.value?.trim() || state.boat;
+  if(!boatCatalog[selected]){alert('Select Nauti Time first.');return;}
+  state.boat=selected;
+  state.date=$('date')?.value || state.date || '';
+  state.inspector=$('inspector')?.value?.trim() || state.inspector || '';
+  updateActiveItems();
+  const sections=activeSections();
+  const entries=sections.flatMap(([section,rows])=>rows.map(([id])=>({section,item:allItems.find(x=>x.id===id)}))).filter(x=>x.item);
+  let completed=0,missingDescriptions=0;
+  const findingRows=[];
+  const plain=v=>escapeHtml(String(v??''));
+  const formatResult=e=>e.status?plain(e.status):'<span class="cy-blank">Not checked</span>';
+  for(const {item} of entries){
+    const sides=sidesFor(item);
+    if(sides.every(side=>!!entry(item.id,side).status))completed++;
+    for(const side of sides){
+      const v=entry(item.id,side);
+      if(v.status==='Not Satisfactory'){
+        if(!v.notes.trim())missingDescriptions++;
+        findingRows.push({item,side,value:v});
+      }
+    }
+  }
+  const draft=completed<entries.length || missingDescriptions>0 || !state.date || !state.inspector;
+  let n=0;
+  const tables=sections.map(([section,rows])=>{
+    const lines=rows.map(([id])=>{
+      const item=allItems.find(x=>x.id===id);
+      if(!item)return '';
+      n++;
+      const sides=sidesFor(item);
+      const port=sides.includes('port')?formatResult(entry(id,'port')):formatResult(entry(id,'main'));
+      const starboard=sides.includes('stbd')?formatResult(entry(id,'stbd')):'—';
+      const optional=entry(id,'note').notes.trim();
+      const issues=sides.map(side=>{
+        const v=entry(id,side);
+        return v.status==='Not Satisfactory' ? (side==='main'?'':side.toUpperCase()+': ')+(v.notes.trim()||'[Description pending]') : '';
+      }).filter(Boolean);
+      const notes=[...issues,optional].filter(Boolean).join(' | ');
+      return `<tr><td class="cy-num">${n}</td><td>${plain(item.name)}</td><td>${port}</td><td>${starboard}</td><td class="cy-notes">${plain(notes).replace(/\n/g,'<br>')}</td></tr>`;
+    }).join('');
+    return `<section class="cy-section"><h2>${plain(section)}</h2><table><thead><tr><th style="width:5%">#</th><th style="width:33%">Inspection checkpoint</th><th style="width:16%">Port / Result</th><th style="width:16%">STBD</th><th>Notes / Recommendations</th></tr></thead><tbody>${lines}</tbody></table></section>`;
+  }).join('');
+  const findings=findingRows.length?findingRows.map(({item,side,value})=>`<div class="cy-finding"><b>${plain(item.name)} — ${plain(side==='main'?'General':side==='port'?'Port':'Starboard')} (${plain(value.priority||'Medium')})</b><div>${plain(value.notes.trim()||'Description pending — complete before finalizing').replace(/\n/g,'<br>')}</div></div>`).join(''):'<p class="cy-muted">No Not Satisfactory findings entered.</p>';
+  const escMeta=v=>v?plain(v):'—';
+  const style=`<style>
+  @page{size:letter portrait;margin:12mm}
+  .cy-compact{font:9.5pt/1.35 Arial,sans-serif;color:#182535;background:#fff;max-width:100%;}
+  .cy-compact *{box-sizing:border-box}
+  .cy-compact h1{font-size:16pt;margin:0 0 4px;color:#122139}
+  .cy-compact .cy-company{font-weight:800;letter-spacing:1px;color:#122139;border-bottom:3px solid #c83043;padding:0 0 7px;margin-bottom:12px}
+  .cy-compact .cy-meta{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:8px;margin:10px 0}
+  .cy-compact .cy-meta>div{border:1px solid #aab6c4;padding:6px;min-height:34px}
+  .cy-compact .cy-label{font-size:8pt;color:#516174;display:block}
+  .cy-compact .cy-summ{padding:7px 9px;background:#eff3f7;border:1px solid #ccd4dc;margin:6px 0 9px}
+  .cy-compact .cy-draft{font-size:9pt;color:#9b293c;font-weight:bold;margin:6px 0}
+  .cy-compact h2{font-size:10pt;color:#152c46;background:#e9eef3;border-left:3px solid #c83043;padding:5px 7px;margin:10px 0 2px}
+  .cy-compact .cy-section{break-inside:auto;page-break-inside:auto}
+  .cy-compact table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+  .cy-compact thead{display:table-header-group}
+  .cy-compact th,.cy-compact td{border:1px solid #b6c0cd;padding:3px 5px;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+  .cy-compact th{background:#f3f5f8;font-weight:700;text-align:left;font-size:8pt}
+  .cy-compact td{font-size:8.5pt}
+  .cy-compact tbody tr{break-inside:avoid;page-break-inside:avoid}
+  .cy-compact .cy-num{font-weight:bold;color:#b3283a;text-align:center}
+  .cy-compact .cy-blank,.cy-compact .cy-muted{color:#6e7781}
+  .cy-compact .cy-notes{white-space:normal}
+  .cy-compact .cy-finding{border-bottom:1px solid #ccd4dc;padding:6px 4px;break-inside:avoid}
+  .cy-compact .cy-footer{border-top:1px solid #cbd3df;font-size:8pt;color:#536273;padding-top:8px;margin-top:14px}
+  @media print{body{background:#fff!important} .cy-compact{max-width:none} .cy-compact .cy-section{break-inside:auto!important}}
+  </style>`;
+  const html=`${style}<article class="cy-compact"><div class="cy-company">COMBINED YACHTING INC.</div><h1>Monthly Yacht Inspection — Nauti Time</h1>${draft?'<div class="cy-draft">DRAFT / INCOMPLETE INSPECTION — FOR REVIEW ONLY</div>':''}<div class="cy-meta"><div><span class="cy-label">Yacht</span><b>${plain(selected)}</b></div><div><span class="cy-label">Inspection Date</span>${escMeta(state.date)}</div><div><span class="cy-label">Inspector</span>${escMeta(state.inspector)}</div></div><div class="cy-summ">Checkpoints: <b>${entries.length}</b> &nbsp; Completed: <b>${completed}</b> &nbsp; Findings: <b>${findingRows.length}</b></div>${tables}<h2>Findings &amp; Recommendations</h2>${findings}<div class="cy-footer">Combined Yachting Monthly Inspection. Blank items are labeled Not checked. This is a draft until inspection checks and required notes are complete.</div></article>`;
+  $('printDoc').innerHTML=html;
+  document.title=`Nauti_Time_Monthly_Inspection_${state.date||'Draft'}`;
+  if(preview){
+    const frame=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nauti Time Compact PDF Preview</title><style>html,body{margin:0;padding:10px;background:#fff;color:#182535}</style></head><body>${html}</body></html>`;
+    $('pdfFrame').srcdoc=frame;
+    $('pdfModal').style.display='block';
+    return;
+  }
+  setTimeout(()=>window.print(),120);
+}
