@@ -1,0 +1,12 @@
+// Fleet-only login using the SAME Firebase app, users/{uid}, and approved roles.
+import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
+const config={apiKey:'AIzaSyDySljoNGxGttYptehzi2F4hm2GkF3r3yo',authDomain:'combined-yachting-inspection.firebaseapp.com',projectId:'combined-yachting-inspection',storageBucket:'combined-yachting-inspection.firebasestorage.app',messagingSenderId:'984961684653',appId:'1:984961684653:web:e08ab45a3c4980a3a9e224'};
+const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);const login=$('fleetLogin'),page=document.querySelector('main.page'),error=$('fleetLoginError');
+function showLogin(message=''){page.hidden=true;login.hidden=false;error.hidden=!message;error.textContent=message;}
+function showFleet(user){login.hidden=true;page.hidden=false;$('fleetUserLabel').textContent=user.email||'Authorized user';}
+$('fleetLoginForm').addEventListener('submit',async event=>{event.preventDefault();const btn=event.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Signing in…';error.hidden=true;try{await setPersistence(auth,$('fleetRemember').checked?browserLocalPersistence:browserSessionPersistence);await signInWithEmailAndPassword(auth,$('fleetEmail').value.trim(),$('fleetPassword').value);$('fleetPassword').value='';}catch(e){console.error('Fleet sign-in error',e);showLogin('Sign-in failed. Please check the account details.');}finally{btn.disabled=false;btn.textContent='Sign In';}});
+$('fleetSignOut').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showLogin('Could not sign out. Please try again.')}});
+onAuthStateChanged(auth,async user=>{if(!user){showLogin();return;}try{const profile=await getDoc(doc(db,'users',user.uid)),data=profile.exists()?profile.data():{};if(data.active===true&&['admin','technician'].includes(data.role)){showFleet(user)}else showLogin('This account is not approved for Fleet access.');}catch(e){console.error('Fleet access check',e);showLogin('Cannot verify Firebase permissions. Check your connection.');}},()=>showLogin('Firebase sign-in is unavailable.'));
