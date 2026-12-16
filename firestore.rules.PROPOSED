@@ -1,0 +1,194 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profileExists() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function approved() {
+      return profileExists() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'technician'];
+    }
+
+    function admin() {
+      return profileExists() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // UNCHANGED: existing application permissions.
+    match /users/{uid} {
+      allow get: if admin() || (signedIn() && request.auth.uid == uid);
+      allow list, create, update, delete: if admin();
+    }
+
+    match /checklistConfigs/{kind} {
+      allow read: if approved() && kind in ['weekly', 'monthly'];
+      allow create, update, delete: if admin() && kind in ['weekly', 'monthly'];
+    }
+
+    match /inspections/{recordId} {
+      allow read: if approved();
+      allow create: if approved() &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.status == 'completed' &&
+        request.resource.data.type in ['weekly', 'monthly'] &&
+        request.resource.data.boat is string &&
+        request.resource.data.date is string &&
+        request.resource.data.inspector is string &&
+        request.resource.data.completed == request.resource.data.total;
+      allow update, delete: if admin();
+    }
+
+    // NEW: immutable fleet inspection snapshots.
+    match /fleetInspections/{reportId} {
+      allow get, list: if approved();
+      allow create: if approved() &&
+        request.resource.data.keys().hasAll([
+          'createdBy', 'createdAt', 'updatedAt', 'schema', 'type', 'status',
+          'revisionCount', 'boat', 'inspectionDate', 'inspector', 'checklist', 'answers'
+        ]) &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.schema == 'fleet-v3' &&
+        request.resource.data.type == 'monthly' &&
+        request.resource.data.status == 'recorded' &&
+        request.resource.data.testOnly == true &&
+        request.resource.data.revisionCount == 0 &&
+        request.resource.data.boat is string &&
+        request.resource.data.boat.size() > 0 &&
+        request.resource.data.inspectionDate is string &&
+        request.resource.data.inspector is string &&
+        request.resource.data.inspector.size() > 0 &&
+        request.resource.data.checklist is list &&
+        request.resource.data.checklist.size() > 0 &&
+        request.resource.data.answers is map;
+      allow update: if false;
+      allow delete: if admin() && resource.data.testOnly == true;
+    }
+
+    // NEW: editable overlay; base results remain immutable.
+    function validFleetNotes(data, reportId) {
+      return data.keys().hasOnly([
+          'notesByIndex', 'overallNotes', 'revisionCount',
+          'updatedAt', 'lastEditedBy', 'reportId'
+        ]) &&
+        data.keys().hasAll([
+          'notesByIndex', 'overallNotes', 'revisionCount',
+          'updatedAt', 'lastEditedBy', 'reportId'
+        ]) &&
+        data.reportId == reportId &&
+        data.notesByIndex is map &&
+        data.overallNotes is string &&
+        data.overallNotes.size() <= 20000 &&
+        data.revisionCount is int &&
+        data.updatedAt == request.time &&
+        data.lastEditedBy == request.auth.uid;
+    }
+
+    match /fleetReportNotes/{reportId} {
+      allow get, list: if approved();
+      allow create: if admin() &&
+        exists(/databases/$(database)/documents/fleetInspections/$(reportId)) &&
+        validFleetNotes(request.resource.data, reportId) &&
+        request.resource.data.revisionCount == 1;
+      allow update: if admin() &&
+        validFleetNotes(request.resource.data, reportId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'notesByIndex', 'overallNotes', 'revisionCount', 'updatedAt', 'lastEditedBy'
+        ]) &&
+        request.resource.data.revisionCount == resource.data.revisionCount + 1;
+      allow delete: if admin() &&
+        exists(/databases/$(database)/documents/fleetInspections/$(reportId)) &&
+        get(/databases/$(database)/documents/fleetInspections/$(reportId)).data.testOnly == true;
+    }
+
+    // NEW: append-only audit entries, checked against the revision written
+    // by the same Firestore transaction.
+    match /fleetRevisions/{revisionId} {
+      allow get, list: if approved();
+      allow create: if admin() &&
+        request.resource.data.keys().hasOnly([
+          'recordId', 'boat', 'revision', 'changedBy',
+          'changedByEmail', 'changedAt', 'changes'
+        ]) &&
+        request.resource.data.keys().hasAll([
+          'recordId', 'boat', 'revision', 'changedBy',
+          'changedByEmail', 'changedAt', 'changes'
+        ]) &&
+        request.resource.data.recordId is string &&
+        request.resource.data.boat is string &&
+        request.resource.data.revision is int &&
+        request.resource.data.revision > 0 &&
+        request.resource.data.changedBy == request.auth.uid &&
+        request.resource.data.changedByEmail is string &&
+        request.resource.data.changedAt == request.time &&
+        request.resource.data.changes is list &&
+        request.resource.data.changes.size() > 0 &&
+        exists(/databases/$(database)/documents/fleetInspections/$(request.resource.data.recordId)) &&
+        request.resource.data.boat == get(/databases/$(database)/documents/fleetInspections/$(request.resource.data.recordId)).data.boat &&
+        getAfter(/databases/$(database)/documents/fleetReportNotes/$(request.resource.data.recordId)).data.revisionCount == request.resource.data.revision &&
+        getAfter(/databases/$(database)/documents/fleetReportNotes/$(request.resource.data.recordId)).data.lastEditedBy == request.auth.uid;
+      allow update: if false;
+      allow delete: if admin() &&
+        resource.data.recordId is string &&
+        exists(/databases/$(database)/documents/fleetInspections/$(resource.data.recordId)) &&
+        get(/databases/$(database)/documents/fleetInspections/$(resource.data.recordId)).data.testOnly == true;
+    }
+
+
+    // WEEKLY PILOT V1: separate collection; all previous rules stay unchanged.
+    // Test-only weekly snapshots, never updates; admin can clean up test data.
+    match /fleetWeeklyInspections/{reportId} {
+      allow get, list: if approved();
+      allow create: if approved() &&
+        request.resource.data.keys().hasOnly([
+          'boat','inspectionDate','inspector','checklist','answers','overallNotes',
+          'completedCount','total','type','status','schema','testOnly',
+          'createdAt','updatedAt','createdBy','createdByEmail','source','sourceDate','provisional'
+        ]) &&
+        request.resource.data.keys().hasAll([
+          'boat','inspectionDate','inspector','checklist','answers',
+          'completedCount','total','type','status','schema','testOnly',
+          'createdAt','updatedAt','createdBy'
+        ]) &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.type == 'weekly' &&
+        request.resource.data.schema == 'fleet-weekly-v1' &&
+        request.resource.data.status == 'recorded' &&
+        request.resource.data.testOnly == true &&
+        request.resource.data.boat in ["Ho'Okipa", 'Executive Decision', 'Surf N Turf II', 'Sweat Equity'] &&
+        request.resource.data.inspector is string &&
+        request.resource.data.inspector.size() > 0 &&
+        request.resource.data.inspector.size() <= 150 &&
+        request.resource.data.inspectionDate is string &&
+        request.resource.data.inspectionDate.size() == 10 &&
+        request.resource.data.checklist is list &&
+        request.resource.data.checklist.size() > 0 &&
+        request.resource.data.checklist.size() <= 150 &&
+        request.resource.data.answers is map &&
+        request.resource.data.completedCount is int &&
+        request.resource.data.total is int &&
+        request.resource.data.completedCount == request.resource.data.total &&
+        request.resource.data.total == request.resource.data.checklist.size() &&
+        request.resource.data.overallNotes is string &&
+        request.resource.data.overallNotes.size() <= 20000;
+      allow update: if false;
+      allow delete: if admin() && resource.data.testOnly == true;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

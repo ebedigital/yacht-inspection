@@ -1,0 +1,59 @@
+{
+  "Ho’okipa": {
+    "source": "Ho’okipa Weekly Inspection 09.28.26.pdf",
+    "date": "2026-09-28",
+    "verifiedWeekly": true,
+    "sections": {
+      "Helm/MFD": 18,
+      "Galley/Salon": 12,
+      "Bedrooms & Heads": 9,
+      "Deck": 18,
+      "Engine Room": 9,
+      "Flybridge": 11,
+      "Air Conditioning": 4,
+      "Boston Whaler": 12,
+      "Sailboat": 2
+    },
+    "count": 95
+  },
+  "Executive Decision": {
+    "source": "Executive Decision Weekly Inspection 09.12.26.pdf",
+    "date": "2026-09-12",
+    "verifiedWeekly": true,
+    "sections": {
+      "Helm/MFD": 14,
+      "Salon/Galley": 13,
+      "Deck": 20,
+      "Engine Room": 9,
+      "Bedrooms & Heads": 7,
+      "Flybridge": 14,
+      "Air Conditioning": 4
+    },
+    "count": 81
+  },
+  "Sweat Equity": {
+    "source": "Sweat Equity.pdf",
+    "date": null,
+    "verifiedWeekly": false,
+    "sections": {
+      "Foward Cabin/Head": 11,
+      "Helm/MFD": 7,
+      "Engine Room": 5,
+      "Deck": 4
+    },
+    "count": 27
+  },
+  "Surf N Turf II": {
+    "source": "Surf N Turf.pdf",
+    "date": null,
+    "verifiedWeekly": true,
+    "sections": {
+      "Salon/Galley": 9,
+      "Helm/MFD": 13,
+      "Engineroom": 10,
+      "Staterooms/Heads": 4,
+      "Deck": 19
+    },
+    "count": 55
+  }
+}
