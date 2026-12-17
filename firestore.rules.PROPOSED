@@ -167,7 +167,7 @@ service cloud.firestore {
         request.resource.data.schema == 'fleet-weekly-v1' &&
         request.resource.data.status == 'recorded' &&
         request.resource.data.testOnly == true &&
-        request.resource.data.boat in ["Ho'Okipa", 'Executive Decision', 'Surf N Turf II', 'Sweat Equity'] &&
+        request.resource.data.boat in ["Ho'Okipa", 'Executive Decision', 'Surf N Turf II', 'Sweat Equity', 'Start Me Up'] &&
         request.resource.data.inspector is string &&
         request.resource.data.inspector.size() > 0 &&
         request.resource.data.inspector.size() <= 150 &&

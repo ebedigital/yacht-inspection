@@ -55,5 +55,12 @@
       "Deck": 19
     },
     "count": 55
+  },
+  "Start Me Up": {
+    "source": "Start Me Up Weekly Inspection 09.11.26.pdf",
+    "sourceDate": "2026-09-11",
+    "checkpoints": 86,
+    "sections": 8,
+    "verifiedWeekly": true
   }
 }
