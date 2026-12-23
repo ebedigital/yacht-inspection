@@ -24,7 +24,7 @@
 .cy-weekly-modal[hidden]{display:none!important}.cy-weekly-modal{position:fixed;inset:0;z-index:500;background:#07090ddf;padding:12px;display:flex;justify-content:center;align-items:center}
 .cy-weekly-modal-box{display:flex;flex-direction:column;width:min(1000px,100%);height:95vh;background:#202429;border:1px solid #69717b;border-radius:12px;overflow:hidden}
 .cy-weekly-modal-actions{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}.cy-weekly-modal-actions>div{display:flex;gap:8px}
-#weeklyPreviewFrame{width:100%;flex:1;border:0;background:#fff}
+#weeklyPreviewFrame{width:100%;flex:1;border:0;background:#fff;min-height:0}
 @media(max-width:600px){.cy-weekly-modal{padding:3px}.cy-weekly-modal-box{height:99vh}.cy-weekly-modal-actions strong{font-size:12px}.cy-weekly-modal-actions button{font-size:12px}}
 }
 </style><style id="cy-ui-cleanup-2026">
@@ -131,7 +131,7 @@
 <p id="cloudStatus" role="status" class="status">Checking Firebase session…</p>
 <!-- Weekly TEST-only save restrictions remain enforced in Firebase and Firestore rules. -->
 </section>
-</main><div id="weeklyPreviewModal" class="cy-weekly-modal" role="dialog" aria-modal="true" aria-label="Weekly PDF preview" hidden><div class="cy-weekly-modal-box"><div class="cy-weekly-modal-actions"><strong>Weekly Inspection PDF Preview</strong><div><button class="btn primary" id="downloadFromPreview" type="button">Download PDF</button><button class="btn" id="closeWeeklyPreview" type="button">Close</button></div></div><iframe id="weeklyPreviewFrame" title="Weekly report PDF"></iframe></div></div>
+</main><div id="weeklyPreviewModal" class="cy-weekly-modal" role="dialog" aria-modal="true" aria-label="Weekly PDF preview" hidden><div class="cy-weekly-modal-box"><div class="cy-weekly-modal-actions"><strong>Weekly Inspection Report Preview</strong><div><button class="btn primary" id="downloadFromPreview" type="button">Generate PDF</button><button class="btn" id="closeWeeklyPreview" type="button">Close</button></div></div><iframe id="weeklyPreviewFrame" title="Weekly inspection report preview"></iframe></div></div>
 <script src="./fleet-weekly-checklists.js"></script><script src="./fleet-weekly-four-yachts.js"></script><script src="./fleet-checklists.js"></script><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script>
 (()=>{'use strict';
@@ -185,18 +185,29 @@ async function loadRecord(){if(!recordId||!auth)return;try{setStatus('Loading sa
 $('saveCloud').addEventListener('click',async()=>{if(busy||readonly||!auth)return;if(count()!==templates[boat].items.length||!validNotes()){setStatus('Complete every checkpoint and add notes to Not Satisfactory findings.',true);return;}if(!confirm('Save '+boat+' WEEKLY inspection as TEST ONLY to Firebase? This is not an official report.'))return;busy=true;updateProgress();setStatus('Saving Weekly TEST record…');try{let id=await window.CY_FLEET_WEEKLY_CLOUD.create(snapshot());setStatus('Verified weekly TEST record saved: '+id);refreshWeeklyHistory();alert('Weekly TEST save verified on Firebase. Record ID: '+id+'\nView it under All Inspection History.');}catch(e){setStatus('Weekly Firebase save FAILED: '+(e.code||e.message)+' — local draft retained',true);alert('Weekly save failed: '+(e.code||e.message));}finally{busy=false;updateProgress()}});
 $('deleteTest').addEventListener('click',async()=>{if(!recordId||role!=='admin'||!confirm('Permanently delete this tagged Weekly TEST record?'))return;try{await window.CY_FLEET_WEEKLY_CLOUD.removeTest(recordId);alert('Test deletion verified.');location.href='./fleet-history.html';}catch(e){setStatus('Delete failed: '+(e.code||e.message),true)}});
 function reportData(){return readonly&&record?{...record,answers:answers}:snapshot()}
-function reportHTML(){const r=reportData();const findings=r.checklist.map((it,i)=>({it,i,a:r.answers[i]||{}})).filter(x=>findingSides(x.a).length||String(x.a.notes||'').trim());const result=a=>[a.Port&&'Port: '+a.Port,a.STBD&&'STBD: '+a.STBD,a.Result,a.reading,a.portReading&&'Port: '+a.portReading,a.stbdReading&&'STBD: '+a.stbdReading].filter(Boolean).join(' / ')||'—';return `<html><head><title>Weekly Inspection Preview</title><style>body{font:12px Arial;color:#222;margin:28px}h1{font-size:22px}.logo{background:#191919;color:white;padding:15px;font-weight:bold;display:inline-block;border-bottom:5px solid #d41434}h2{background:#eceff2;border-bottom:1px solid #bbb;padding:8px;font-size:14px;page-break-after:avoid}table{width:100%;border-collapse:collapse;font-size:10px}td,th{border-bottom:1px solid #bbb;padding:5px;text-align:left;vertical-align:top}th{background:#f0f1f3}section{page-break-inside:avoid}.warning{color:#b81433;font-weight:bold}@media print{button{display:none}}</style></head><body><div class="logo">COMBINED YACHTING INC.</div><h1>WEEKLY YACHT INSPECTION</h1><p><b>Boat:</b> ${esc(r.boat)} &nbsp; <b>Date:</b> ${esc(r.inspectionDate)} &nbsp; <b>Inspector:</b> ${esc(r.inspector)}</p><p>Completed: ${r.completedCount}/${r.total}</p><h2>Findings & Recommendations</h2>${findings.length?`<ul>${findings.map(x=>`<li>#${x.i+1} ${esc(x.it.name)}: ${esc([...findingLines(x.a),x.a.notes&&'Observation: '+x.a.notes].filter(Boolean).join(' | ')||'Observation recorded')}</li>`).join('')}</ul>`:'<p>None recorded.</p>'}${r.overallNotes?`<p><b>Overall notes:</b> ${esc(r.overallNotes)}</p>`:''}${[...new Set(r.checklist.map(it=>it.section))].map(section=>`<h2>${esc(section)}</h2><table><thead><tr><th>#</th><th>Inspection item</th><th>Result / Reading</th><th>Notes</th></tr></thead><tbody>${r.checklist.map((it,i)=>({it,i})).filter(x=>x.it.section===section).map(({it,i})=>`<tr><td>${i+1}</td><td>${esc(it.name)}</td><td>${esc(result(r.answers[i]||{}))}</td><td>${esc([...findingLines(r.answers[i]||{}),(r.answers[i]||{}).notes&&'Observation: '+(r.answers[i]||{}).notes].filter(Boolean).join(' | '))}</td></tr>`).join('')}</tbody></table>`).join('')}<div id="cyWeeklyPrintable" aria-hidden="true"></div></body></html>`;}
-let previewObjectUrl=null;
-async function previewPdf(){
- if(!window.PDFLib){alert('PDF preview library unavailable. Check your internet connection.');return;}
- const btn=$('previewBtn');btn.disabled=true;
- try{const blob=await buildPdfBlob();if(previewObjectUrl)URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=URL.createObjectURL(blob);
- $('weeklyPreviewFrame').src=previewObjectUrl;$('weeklyPreviewModal').hidden=false;document.body.style.overflow='hidden';
- }catch(err){console.error(err);alert('Unable to preview PDF: '+err.message)}finally{btn.disabled=false}
+function reportHTML(){const r=reportData();const findings=r.checklist.map((it,i)=>({it,i,a:r.answers[i]||{}})).filter(x=>findingSides(x.a).length||String(x.a.notes||'').trim());const result=a=>[a.Port&&'Port: '+a.Port,a.STBD&&'STBD: '+a.STBD,a.Result,a.reading,a.portReading&&'Port: '+a.portReading,a.stbdReading&&'STBD: '+a.stbdReading].filter(Boolean).join(' / ')||'—';return `<html><head><title>Weekly Inspection Preview</title><style>*{box-sizing:border-box}body{font:12px/1.45 Arial,sans-serif;color:#20242a;background:white;margin:0;padding:22px;overflow-wrap:anywhere}h1{font-size:21px;line-height:1.2;margin:14px 0 10px;border-top:2px solid #bd1534;padding-top:9px}.logo{background:#242424;color:white;padding:11px 13px 8px;font-size:12px;letter-spacing:1.1px;font-weight:800;display:inline-block;border-bottom:4px solid #d41434}h2{background:#eceff2;border-bottom:1px solid #bbb;padding:8px;font-size:13px;page-break-after:avoid;margin:14px 0 6px}table{width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed}td,th{border-bottom:1px solid #c8cbd0;padding:6px 5px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#f0f1f3;font-size:9px}td:first-child,th:first-child{width:7%}td:nth-child(2),th:nth-child(2){width:37%}td:nth-child(3),th:nth-child(3){width:25%}td:last-child,th:last-child{width:31%}tr{break-inside:avoid}section{page-break-inside:auto}.warning{color:#b81433;font-weight:bold}@media(max-width:600px){body{padding:11px;font-size:11px}h1{font-size:18px}.logo{font-size:10px}table{font-size:9px}td,th{padding:5px 3px}}@media print{button{display:none}}</style></head><body><div class="logo">COMBINED YACHTING INC.</div><h1>WEEKLY YACHT INSPECTION</h1><p><b>Boat:</b> ${esc(r.boat)} &nbsp; <b>Date:</b> ${esc(r.inspectionDate)} &nbsp; <b>Inspector:</b> ${esc(r.inspector)}</p><p>Completed: ${r.completedCount}/${r.total}</p><h2>Findings & Recommendations</h2>${findings.length?`<ul>${findings.map(x=>`<li>#${x.i+1} ${esc(x.it.name)}: ${esc([...findingLines(x.a),x.a.notes&&'Observation: '+x.a.notes].filter(Boolean).join(' | ')||'Observation recorded')}</li>`).join('')}</ul>`:'<p>None recorded.</p>'}${r.overallNotes?`<p><b>Overall notes:</b> ${esc(r.overallNotes)}</p>`:''}${[...new Set(r.checklist.map(it=>it.section))].map(section=>`<h2>${esc(section)}</h2><table><thead><tr><th>#</th><th>Inspection item</th><th>Result / Reading</th><th>Notes</th></tr></thead><tbody>${r.checklist.map((it,i)=>({it,i})).filter(x=>x.it.section===section).map(({it,i})=>`<tr><td>${i+1}</td><td>${esc(it.name)}</td><td>${esc(result(r.answers[i]||{}))}</td><td>${esc([...findingLines(r.answers[i]||{}),(r.answers[i]||{}).notes&&'Observation: '+(r.answers[i]||{}).notes].filter(Boolean).join(' | '))}</td></tr>`).join('')}</tbody></table>`).join('')}<div id="cyWeeklyPrintable" aria-hidden="true"></div></body></html>`;}
+// Mobile-safe HTML preview: Messenger/Android WebViews often cannot render blob:application/pdf in iframes.
+// Use the same report fields as the print view, but render ordinary HTML (like Monthly preview).
+function previewPdf(){
+ const frame=$('weeklyPreviewFrame');
+ frame.removeAttribute('src');
+ frame.srcdoc=reportHTML();
+ $('weeklyPreviewModal').hidden=false;
+ document.body.style.overflow='hidden';
+}
+function closeWeeklyPreview(){
+ $('weeklyPreviewModal').hidden=true;
+ $('weeklyPreviewFrame').removeAttribute('src');
+ $('weeklyPreviewFrame').removeAttribute('srcdoc');
+ document.body.style.overflow='';
 }
 $('previewBtn').addEventListener('click',previewPdf);
-$('closeWeeklyPreview').addEventListener('click',()=>{$('weeklyPreviewModal').hidden=true;$('weeklyPreviewFrame').removeAttribute('src');document.body.style.overflow='';if(previewObjectUrl)URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=null});
-$('downloadFromPreview').addEventListener('click',()=>downloadPdf().catch(e=>alert('PDF download failed: '+e.message)));
+$('closeWeeklyPreview').addEventListener('click',closeWeeklyPreview);
+// This action follows the same device-specific handling as the main Generate PDF button.
+$('downloadFromPreview').addEventListener('click',()=>{
+ closeWeeklyPreview();
+ generateWeeklyForDevice();
+});
 // pdf-lib creates a standalone PDF in the current tab, supporting desktop & mobile downloads.
 async function buildPdfBlob(){
  if(!window.PDFLib)throw Error('PDF library unavailable. Check your internet connection.');
