@@ -1,0 +1,15 @@
+COMBINED YACHTING — FLEET APP DECEMBER 2026 UPDATE
+
+Files to copy to your existing GitHub repo root:
+ fleet-monthly.html, fleet-weekly.html, fleet-dashboard.html
+ fleet-monthly-sweat-equity.js, fleet-weekly-four-yachts.js
+
+Do NOT delete the existing fleet-checklists.js, fleet-weekly-checklists.js, fleet-firebase.js, or fleet-weekly-firebase.js.
+
+MONTHLY: Proposed Sweat Equity Serenity-based 70 numbered checks plus 2 operating-hour readings = 72 form fields. Equipment confirmation pending.
+WEEKLY: New blank yacht templates for Nauti Time, Beluga, Beirut, Navigator using Start Me Up as source and matching 33 approved crossed-out items. The 34th item, Flybridge Step Lights, does NOT exist in the Start Me Up JS checklist, so no matching field is removed for it. Deck step lights are retained.
+
+UI: Boat photo and profile replaces redundant boat selection/navigation; PDF Preview/Download separated; test/source display labels cleaned.
+IMPORTANT: Firebase WEEKLY SAVES REMAIN TEST-ONLY, testOnly:true, collection fleetWeeklyInspections. The four new yachts may be blocked by existing Firestore boat allowlist until rules are safely reviewed. NO FIRESTORE RULES HAVE BEEN MODIFIED. Do not advertise this build as production-ready.
+
+Test using local server or a staging branch before copying to the main live site. Verify monthly and weekly for all boats, authenticated access, reading fields, PDF preview/download on Android/iPhone, Firebase test save permissions, and history before rollout.
