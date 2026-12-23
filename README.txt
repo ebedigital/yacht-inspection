@@ -1,16 +1,9 @@
-COMBINED YACHTING — Header + Weekly History Cleanup
+FIX: Restore weekly yacht buttons in Fleet Dashboard.
 
-Files to replace in your existing yacht-inspection repository:
-  fleet-monthly.html
-  fleet-weekly.html
+Reason: fleet-weekly-four-yachts.js (already present in GitHub repo) was not loaded by fleet-dashboard.html.
 
-Changes:
-  • Monthly and Weekly use matching single-line heading typography at desktop and mobile widths.
-  • The redundant Weekly TEST-only explanation is removed from visible history.
-  • The second "Connected to Firebase" status line is hidden after successful connection; error/status messages still appear.
+Installation: Replace ONLY fleet-dashboard.html in the same GitHub repo. Keep fleet-weekly-four-yachts.js and fleet-weekly-checklists.js in root. Commit and push; hard refresh.
 
-No changes to checklist sources, PDF generators, Firebase rules or cloud records.
-Do NOT delete other repository files.
+Expected: Weekly buttons for Nauti Time, Beluga, Beirut and Navigator link to their Weekly checklists, alongside existing five yachts.
 
-Testing: Javascript syntax validated. Manual browser and Firebase integration checks remain required.
-Note: Weekly new cloud saves are still restricted by the published Firestore rules; this UI cleanup does not enable production saving.
+No Firebase rules, PDF code, yacht checklists or saved data changed.
