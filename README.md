@@ -1,21 +1,24 @@
-# Combined Yachting Fleet V4 — Direct Firebase TEST ONLY
+# Combined Yachting — Mobile PDF / Dashboard update (Dec 23, 2026)
 
-This build reuses the existing Firebase project and approved user profiles. No existing `index.html`, `monthly.html`, `weekly.html`, `inspections`, or `checklistConfigs` is modified. The standalone Nauti Time app is untouched.
+Replace ONLY these two files in the root of the existing `ebedigital/yacht-inspection` repository:
+- `fleet-weekly.html`
+- `fleet-dashboard.html`
 
-## Test-only cloud saves
+Do NOT delete any JS dependencies or assets. Monthly inspection HTML, checklists, Firestore rules and data are unchanged.
 
-All new Fleet records carry `testOnly: true`. The app verifies the saved document by reading it back from the server. Admins may delete **only** test-tagged reports and their related notes/audit revisions. All deletes require a confirmation. Firestore security rules enforce these restrictions independently of the UI.
+Changes:
+- Weekly Generate PDF: Android -> Chrome native print/Save as PDF (Letter paper), iOS -> PDF Share/Save to Files (with preview fallback), desktop -> existing PDF download.
+- Weekly PDF Preview button still opens the existing embedded PDF preview.
+- iPhone date input is left-aligned; a new blank Weekly inspection defaults to America/Los_Angeles local date. Previously saved drafts keep their own dates.
+- Removed the long TEST-only paragraph at the bottom of Fleet Dashboard. Security restrictions are unchanged.
 
-**Do not use real customer data yet.** This is a pilot until security tests, completeness validation, and actual iOS/Android PDF regression testing pass. The current Fleet V3 save handler allows partially filled test checklists and requires at least one result; don't treat that as approval for official inspection submission.
+Important: the native Android print view is HTML derived from the same checklist snapshot, styled to match the professional Weekly report as closely as practical; iPhone/desktop continue using the original PDF-lib generator. Device/browser output is subject to actual browser print implementation.
 
-## Installation
+Validation: JavaScript syntax and structural assertions only; actual iOS/Android print/share, Firebase authentication and saved report history MUST be tested on devices before rollout. Weekly cloud write rules remain read-only.
 
-1. Back up the current GitHub files and Firestore rules.
-2. In Firebase Console > Firestore Database > Rules, compare / use the included `firestore.rules` as a **complete replacement** of the prior reviewed draft. The existing Monthly/Weekly sections are retained. Publishing changes authorization for the whole Firebase project, so run permission tests before real data use.
-3. Replace `fleet-monthly.html`, add/replace `fleet-firebase.js`. Retain `fleet-dashboard.html`, `fleet-checklists.js`, images from the previous pilot. Do not overwrite original `monthly.html`, `weekly.html`, or `index.html`.
-4. Sign in at the original dashboard as an approved Firebase account, then open `fleet-dashboard.html`, choose a boat, enter dummy inspection data and click Save to Firebase. Use an admin account to test Edit Notes and Delete TEST.
-5. The new rules permit admin-only test deletion of `fleetInspections`, `fleetReportNotes`, and `fleetRevisions`; non-test reports and old inspections cannot be deleted through these new rules.
-
-## Warning
-
-JavaScript static checks only; Firestore emulator rule tests and live role testing have NOT been executed in this build. No deployment or production Firebase writes were performed. Publishing is a user action, not automatic.
+Suggested tests:
+1. On Android Chrome open Nauti Time Weekly, tap Generate PDF, confirm Save as PDF dialog (Letter) and inspect printed checklist.
+2. On iOS Safari, tap Generate PDF and confirm Share > Save to Files; test fallback if Share is unavailable.
+3. Preview PDF on desktop; Generate PDF download.
+4. Set date manually, reload to confirm draft retains date; create a new boat draft to verify California date.
+5. Check 9 Monthly cards and Weekly cards, and that Firebase history still reads without errors.
