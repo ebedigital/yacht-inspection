@@ -1,12 +1,16 @@
-Combined Yachting — Monthly & Weekly UI Standardization (Dec 2026)
+COMBINED YACHTING — Header + Weekly History Cleanup
 
-Replace ONLY fleet-monthly.html and fleet-weekly.html after backing up the current files.
+Files to replace in your existing yacht-inspection repository:
+  fleet-monthly.html
+  fleet-weekly.html
 
-Monthly: identical corporate header system with MONTHLY label; date and inspector only; single Save/Preview/Generate action panel; compact Clear Draft; same history panel. Backing button IDs remain hidden for compatibility with local draft JSON import/export handlers.
-Weekly: identical header artwork and WEEKLY label; same Save/Preview/Generate actions, Clear Draft placement, and an embedded boat-specific Weekly history panel with View Report/PDF links. Weekly Generate PDF calls existing validated pdf-lib download handler; preview retains the existing PDF modal.
+Changes:
+  • Monthly and Weekly use matching single-line heading typography at desktop and mobile widths.
+  • The redundant Weekly TEST-only explanation is removed from visible history.
+  • The second "Connected to Firebase" status line is hidden after successful connection; error/status messages still appear.
 
-Test safety: Weekly Firebase remains TEST ONLY. No edits to checklist definitions, Firebase security rules, data collections, local draft keys, or PDF generator logic. No live deployment performed.
+No changes to checklist sources, PDF generators, Firebase rules or cloud records.
+Do NOT delete other repository files.
 
-Prerequisites: existing fleet-checklists.js, fleet-weekly-checklists.js, fleet-weekly-four-yachts.js, fleet-monthly-sweat-equity.js, fleet-weekly-firebase.js, fleet-firebase.js, assets.
-
-Test manually with authenticated staging and mobile devices before live usage.
+Testing: Javascript syntax validated. Manual browser and Firebase integration checks remain required.
+Note: Weekly new cloud saves are still restricted by the published Firestore rules; this UI cleanup does not enable production saving.
