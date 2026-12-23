@@ -131,7 +131,7 @@
 <p id="cloudStatus" role="status" class="status">Checking Firebase session…</p>
 <!-- Weekly TEST-only save restrictions remain enforced in Firebase and Firestore rules. -->
 </section>
-</main><div id="weeklyPreviewModal" class="cy-weekly-modal" role="dialog" aria-modal="true" aria-label="Weekly PDF preview" hidden><div class="cy-weekly-modal-box"><div class="cy-weekly-modal-actions"><strong>Weekly Inspection Report Preview</strong><div><button class="btn primary" id="downloadFromPreview" type="button">Generate PDF</button><button class="btn" id="closeWeeklyPreview" type="button">Close</button></div></div><iframe id="weeklyPreviewFrame" title="Weekly inspection report preview"></iframe></div></div>
+</main><div id="cyWeeklyPrintable" aria-hidden="true"></div><div id="weeklyPreviewModal" class="cy-weekly-modal" role="dialog" aria-modal="true" aria-label="Weekly PDF preview" hidden><div class="cy-weekly-modal-box"><div class="cy-weekly-modal-actions"><strong>Weekly Inspection Report Preview</strong><div><button class="btn primary" id="downloadFromPreview" type="button">Generate PDF</button><button class="btn" id="closeWeeklyPreview" type="button">Close</button></div></div><iframe id="weeklyPreviewFrame" title="Weekly inspection report preview"></iframe></div></div>
 <script src="./fleet-weekly-checklists.js"></script><script src="./fleet-weekly-four-yachts.js"></script><script src="./fleet-checklists.js"></script><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script>
 (()=>{'use strict';
@@ -302,11 +302,21 @@ function weeklyPrintContent(){
  return `<div class="cy-print-logo">COMBINED YACHTING INC.<div style="margin-top:4px"></div></div><div class="cy-print-heading">WEEKLY YACHT INSPECTION REPORT</div><div class="cy-print-meta"><b>Boat / Job:</b> ${esc(r.boat)} &nbsp;&nbsp; <b>Inspection Date:</b> ${esc(r.inspectionDate||'Not entered')} &nbsp;&nbsp; <b>Inspected By:</b> ${esc(r.inspector||'Not entered')}<div><b>Applicable Items:</b> ${r.total} &nbsp;&nbsp; <b>Completed:</b> ${r.completedCount}</div></div><h2>Findings & Recommendations</h2><div class="cy-print-findings">${issues}${r.overallNotes?`<p><b>Overall:</b> ${esc(r.overallNotes)}</p>`:''}</div>${groups}`;
 }
 function isAppleMobile(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);}
-function isAndroidMobile(){return /Android/i.test(navigator.userAgent);}
-function printWeeklyOnAndroid(){
- // Prepare synchronously so Android Chrome retains its native print user gesture.
+function isAndroidMobile(){return /Android/i.test(navigator.userAgent) || /Android/i.test(navigator.userAgentData?.platform||'');}
+function isInAppBrowser(){return /FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent);}
+function printWeeklyNatively(){
+ // Keep this synchronous in the tap handler: Android Chrome needs the user gesture.
+ // Same Print / Save as PDF mechanism as Monthly, with NO synthetic PDF download.
+ if(isInAppBrowser()){
+   alert('For Save as PDF, open this inspection in Chrome (Messenger menu \u2192 Open in browser). In-app browsers may not support native printing. Your inspection draft stays saved.');
+   return;
+ }
  $('cyWeeklyPrintable').innerHTML=weeklyPrintContent();
- try{window.print();}catch(err){console.error('Native print failed',err);alert('Use Chrome menu → Share → Print → Save as PDF.');}
+ if(typeof window.print !== 'function'){
+   alert('Native printing is not available here. Open this inspection in Chrome and use Generate PDF, or use the browser Print menu.');
+   return;
+ }
+ try{window.print();}catch(err){console.error('Native print failed',err);alert('Print is unavailable in this browser. Open in Chrome and select Save as PDF from the print menu.');}
 }
 async function shareWeeklyOnIOS(){
  const r=reportData(),blob=await buildPdfBlob(),fileName=(r.boat+'_'+r.inspectionDate+'_Weekly_Inspection.pdf').replace(/[^a-zA-Z0-9._-]/g,'_');
@@ -321,9 +331,13 @@ async function shareWeeklyOnIOS(){
  setTimeout(()=>URL.revokeObjectURL(url),120000);
 }
 function generateWeeklyForDevice(){
- if(isAndroidMobile()){printWeeklyOnAndroid();return;}
- if(isAppleMobile()){shareWeeklyOnIOS().catch(err=>{console.error(err);alert('Unable to share Weekly PDF: '+err.message)});return;}
- downloadPdf().catch(err=>{console.error(err);alert('PDF download failed: '+err.message)});
+ // iOS uses its native file Share sheet; Android and desktop use Print / Save as PDF.
+ // Do not fall through to automatic PDF download when an Android WebView masks UA.
+ if(isAppleMobile()){
+   shareWeeklyOnIOS().catch(err=>{console.error(err);alert('Unable to share Weekly PDF: '+err.message)});
+   return;
+ }
+ printWeeklyNatively();
 }
 async function downloadPdf(){const r=reportData(),blob=await buildPdfBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(r.boat+'_'+r.inspectionDate+'_Weekly_Inspection.pdf').replace(/[^a-zA-Z0-9._-]/g,'_');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 $('downloadPdf').addEventListener('click',()=>downloadPdf().catch(e=>{console.error(e);alert('PDF export failed: '+e.message)}));

@@ -1,0 +1,360 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CY | Weekly Yacht Inspection TEST</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f7f8fa;background:#141719;color-scheme:dark}*{box-sizing:border-box}body{margin:0}.page{max-width:1020px;margin:auto;padding:16px 17px 55px}button,select,input,textarea{font:inherit}a{color:#e5eaf0}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.brand{background:#1e2227;border:1px solid #4c5056;border-bottom:2px solid #dc1735;border-radius:12px;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.logo{background:#262626;padding:11px 13px 7px;font-size:12px;letter-spacing:1.4px;font-weight:900}.logo:after{content:"";display:block;height:5px;background:#d81934;margin-top:8px}.brand small{color:#d1d5db;font-size:11px}.topnav{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap;margin:20px 0;color:#c6d0dd}.pill{border:1px solid #ad4760;background:#401e28;color:#ffd5df;font-size:11px;letter-spacing:.6px;font-weight:800;padding:6px 9px;border-radius:999px}.title h1{font-size:clamp(22px,3vw,32px);margin:0 0 7px}.sub{color:#bac2ca;font-size:13px}.panel{background:#202428;border:1px solid #4b535b;border-radius:13px;padding:18px;margin:15px 0}.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:grid;gap:7px;color:#edf1f5;font-size:13px;font-weight:600}.field input,.field select,.field textarea{width:100%;min-width:0;background:#2e333a;border:1px solid #6c7884;border-radius:8px;color:#fff;padding:12px;font-size:15px}.field input::placeholder,.field textarea::placeholder{color:#a9b4c2}.field textarea{min-height:85px;resize:vertical}.source{font-size:12px;color:#b9c6d0;line-height:1.45}.warn{background:#38232b;border-left:4px solid #d71c3a;padding:12px;border-radius:5px;font-size:13px;color:#ffe2e8}.progressrow{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:9px}.bar{height:10px;background:#474e56;border-radius:999px;overflow:hidden}.fill{background:#e01237;height:100%;width:0;transition:width .15s}.section{overflow:hidden;background:#1d2125;border:1px solid #596069;border-radius:12px;margin:16px 0}.section h2{margin:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(100deg,#a70825,#dd1638);padding:14px 18px;font-size:16px;color:#fff}.section h2 small{font-size:11px;font-weight:500;color:#f9dfe5}.item{padding:17px;border-top:1px solid #4c5158}.itemhead{display:flex;gap:12px;justify-content:space-between;align-items:start}.num{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 5px;background:#c90c2b;border-radius:6px;font-weight:800}.itemtitle{flex:1;font-weight:750;font-size:14px;line-height:1.4}.tag{font-size:11px;color:#aebbc9;white-space:nowrap}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0 44px}.inputs.one{grid-template-columns:1fr}.note-toggle{background:none;color:#cdd4de;border:0;margin:10px 0 0 42px;padding:3px 0;text-align:left;font-size:13px}.note-wrap{margin:9px 0 0 42px}.note-wrap[hidden]{display:none}.footer-actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}.btn{min-height:46px;border:1px solid #75818e;border-radius:9px;background:#313941;color:#fff;font-weight:800;padding:11px 14px}.btn.primary{background:#dc1031;border:1px solid #f34563}.btn:hover:not(:disabled){filter:brightness(1.13)}.status{color:#b7d9ec;font-size:13px;min-height:21px}.status.error{color:#ff9bab}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}.muted{color:#aab4bf;font-size:12px}.fixedmessage{padding:30px;max-width:700px;margin:50px auto;background:#222;border:1px solid #6d7780;border-radius:12px;text-align:center}#loginNotice{display:none}.readonly{opacity:.75}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus-visible{outline:2px solid #ff7290;outline-offset:2px}
+@media(max-width:640px){.page{padding:10px 10px 45px}.brand{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto}.logo{grid-column:1;letter-spacing:.5px;font-size:10px}.brand small{grid-column:2;text-align:right;font-size:9px}.meta{grid-template-columns:1fr}.panel{padding:13px}.item{padding:13px 10px}.section h2{font-size:14px;padding:12px}.inputs{margin-left:0;gap:8px}.note-toggle,.note-wrap{margin-left:0}.itemhead{gap:7px}.itemtitle{font-size:13px}.tag{font-size:10px}.footer-actions{grid-template-columns:1fr}.title h1{font-size:23px}.topnav{gap:8px}}
+
+/* V1.1 — required finding details (same intent as Monthly). */
+.finding-panel{margin:13px 0 0 44px;background:#342229;border:1px solid #9b4560;border-radius:11px;padding:14px;max-width:560px}
+.finding-panel .finding-title{color:#ffbeca;font-weight:800;font-size:13px;margin-bottom:9px}
+.finding-panel .field{margin:10px 0}
+.finding-panel textarea,.finding-panel select{background:#281d22;border:1px solid #915467;color:white}
+.finding-panel textarea{min-height:84px}
+@media(max-width:580px){.finding-panel{margin-left:0}.note-wrap{margin-left:0}}
+
+/* Compact return link, matching Monthly and Weekly inspection pages. */
+.cy-back-dashboard{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin:12px 0 3px;padding:6px 10px;background:#30363e;color:#f6f7f9!important;border:1px solid #626b75;border-radius:6px;text-decoration:none;font:600 12px/1.35 Inter,Arial,sans-serif;letter-spacing:0;transition:background .15s ease}
+.cy-back-dashboard:hover,.cy-back-dashboard:focus-visible{background:#424c57;border-color:#929ba6}
+@media(max-width:560px){.cy-back-dashboard{margin:9px 0 2px;padding:5px 9px;font-size:11px}}
+</style><style id="cy-weekly-photo-and-preview">
+@media screen{.topnav,.pill,#boatSelect{display:none!important}.page .panel .meta label:first-child{display:none!important}.brand small{letter-spacing:.05em}
+.cy-boat-hero{overflow:hidden;border:1px solid #545c66;border-radius:12px;background:#202429;color:#fff;margin:16px 0}
+.cy-boat-photo{display:block;width:100%;height:clamp(185px,35vw,345px);object-fit:cover}.cy-no-photo{padding:45px;text-align:center}
+.cy-boat-details{padding:15px 18px}.cy-boat-details h2{margin:0 0 6px;font-size:25px}.cy-boat-details p{color:#cbd0d6;margin:5px 0}
+.cy-weekly-modal[hidden]{display:none!important}.cy-weekly-modal{position:fixed;inset:0;z-index:500;background:#07090ddf;padding:12px;display:flex;justify-content:center;align-items:center}
+.cy-weekly-modal-box{display:flex;flex-direction:column;width:min(1000px,100%);height:95vh;background:#202429;border:1px solid #69717b;border-radius:12px;overflow:hidden}
+.cy-weekly-modal-actions{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}.cy-weekly-modal-actions>div{display:flex;gap:8px}
+#weeklyPreviewFrame{width:100%;flex:1;border:0;background:#fff;min-height:0}
+@media(max-width:600px){.cy-weekly-modal{padding:3px}.cy-weekly-modal-box{height:99vh}.cy-weekly-modal-actions strong{font-size:12px}.cy-weekly-modal-actions button{font-size:12px}}
+}
+</style><style id="cy-ui-cleanup-2026">
+/* Uniform Monthly/Weekly control spacing and dedicated clear action. */
+.cy-weekly-clear-bottom{margin-top:22px;border-top:1px solid #49515a;padding-top:16px;display:flex;justify-content:flex-end}
+.cy-weekly-clear-bottom .cy-danger-action{background:#37242b;color:#ffccd4;border:1px solid #98525e;min-height:38px;font-size:12px;padding:8px 13px}
+@media(max-width:560px){.cy-weekly-clear-bottom{margin-top:18px}}
+@media print{.cy-weekly-clear-bottom{display:none!important}}
+</style><style id="cy-uniform-dec2026-weekly">
+@media screen{
+ .brand{min-height:64px;gap:12px;padding:9px 14px;align-items:center}
+ .brand .cy-company-logo{width:min(270px,66vw);max-height:48px;height:auto;object-fit:contain;display:block}
+ .brand small{font-size:10px;letter-spacing:.055em;text-align:right;color:#cbd1d9}
+ .cy-standard-weekly-actions{margin-top:17px}
+ .cy-standard-weekly-actions h2{font-size:16px;margin:0 0 13px;color:#fff}
+ .cy-standard-weekly-actions .cy-standard-actions{display:flex;flex-direction:column;gap:10px}
+ .cy-standard-weekly-actions .cy-standard-actions button{width:100%;min-height:48px;border-radius:8px;font-size:14px;font-weight:700}
+ #saveCloud{background:#981b36!important;border-color:#ac2a43!important;color:#fff!important}
+ #previewBtn{background:#343b44!important;border-color:#68717b!important;color:#fff!important}
+ #generateWeeklyPdf{background:#d7193f!important;border-color:#d7193f!important;color:#fff!important}
+ .cy-hidden-weekly-actions{display:none!important}
+ .cy-weekly-history-panel{margin-top:15px}
+ .cy-weekly-history-panel h2{font-size:19px;margin:7px 0 8px}
+ .cy-history-identity{font-size:12px;color:#a7d9ef;margin:0}
+ .cy-history-help{font-size:12px;color:#b8cbe0;line-height:1.5;margin:5px 0 17px}
+ .cy-history-test-warning{font-size:11px;color:#bbc2cb;margin-top:14px}
+ .cy-weekly-history-row{border:1px solid #525b65;background:#191e23;border-radius:9px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;flex-wrap:wrap}
+ .cy-weekly-history-row strong{font-size:13px}.cy-weekly-history-row p{font-size:12px;color:#c7ced6;margin:5px 0}
+ .cy-weekly-history-open{display:inline-flex;border:1px solid #65707c;border-radius:7px;background:#323941;color:#fff;padding:9px 12px;text-decoration:none;font-size:12px}
+}
+@media(max-width:580px){.brand .cy-company-logo{width:min(226px,62vw)}.brand small{font-size:9px}.cy-standard-weekly-actions .cy-standard-actions button{min-height:45px}}
+@media print{.cy-standard-weekly-actions,.cy-weekly-history-panel{display:none!important}}
+</style>
+<style id="cy-matching-header-final">
+@media screen{
+ .brand{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;min-height:64px!important}
+ .brand .cy-company-logo{width:min(270px,54vw)!important;max-width:54vw!important;height:auto!important;flex:0 1 auto!important}
+ .brand small{display:block!important;flex:0 0 auto!important;white-space:nowrap!important;font-size:10px!important;font-weight:500!important;letter-spacing:.055em!important;line-height:1.3!important;text-align:right!important;color:#cbd1d9!important}
+}
+@media screen and (max-width:580px){
+ .brand{gap:6px!important;min-height:58px!important}
+ .brand .cy-company-logo{width:min(194px,49vw)!important;max-width:49vw!important}
+ .brand small{font-size:9px!important;letter-spacing:0!important}
+}
+@media screen and (max-width:360px){
+ .brand .cy-company-logo{width:min(170px,47vw)!important;max-width:47vw!important}
+ .brand small{font-size:8px!important}
+}
+</style>
+<style id="cy-hide-duplicate-connected-status">#cloudStatus[hidden]{display:none!important}</style>
+<style id="cy-weekly-device-pdf-fix">
+/* On-screen print content never interferes with inspector UI. */
+#cyWeeklyPrintable{display:none}
+#inspectionDate{ text-align:left!important; direction:ltr!important; }
+#inspectionDate::-webkit-date-and-time-value{ text-align:left; min-height:1.25em; }
+#inspectionDate::-webkit-datetime-edit{ text-align:left; padding:0; }
+@page{size:letter portrait;margin:0.42in 0.48in}
+@media print{
+ html,body{background:#fff!important;color:#111!important;margin:0!important;padding:0!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body > *:not(#cyWeeklyPrintable){display:none!important}
+ #cyWeeklyPrintable{display:block!important;position:static!important;margin:0!important;padding:0!important;color:#111!important;font:9pt Arial,sans-serif;max-width:none!important}
+ #cyWeeklyPrintable .cy-print-logo{display:inline-block;background:#252525!important;color:#fff!important;font-weight:800;letter-spacing:1.15px;font-size:10pt;padding:8px 11px 5px;border-bottom:4px solid #cc1334!important}
+ #cyWeeklyPrintable .cy-print-heading{border-bottom:2px solid #b91535;padding:7px 0 5px;margin:0 0 7px;font-size:15pt;font-weight:800}
+ #cyWeeklyPrintable .cy-print-meta{border-bottom:1px solid #aaa;padding-bottom:8px;font-size:8.4pt;line-height:1.55}
+ #cyWeeklyPrintable h2{font-size:10pt;margin:11px 0 5px;padding:5px 4px;background:#e9edf1!important;border-bottom:1px solid #999;break-after:avoid}
+ #cyWeeklyPrintable table{width:100%;border-collapse:collapse;font-size:7.8pt;table-layout:fixed}
+ #cyWeeklyPrintable th,#cyWeeklyPrintable td{text-align:left;vertical-align:top;border-bottom:1px solid #c8c8c8;padding:4px 5px;overflow-wrap:anywhere}
+ #cyWeeklyPrintable th{background:#eceff2!important;font-size:7.5pt}
+ #cyWeeklyPrintable thead{display:table-header-group}
+ #cyWeeklyPrintable tr{break-inside:avoid}
+ #cyWeeklyPrintable .cy-print-findings{border-top:1px solid #999;padding-top:5px;font-size:8pt}
+ #cyWeeklyPrintable .cy-print-findings li{margin:2px 0}
+}
+</style>
+</head><body>
+<div id="loginNotice" class="fixedmessage">Checking approved Firebase login…<p><a href="./fleet-dashboard.html">Fleet Login</a></p></div>
+<main id="main" class="page" hidden>
+<header class="brand"><img class="cy-company-logo" src="data:image/jpeg;base64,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" alt="Combined Yachting Inc. company logo"><small>WEEKLY YACHT INSPECTION</small></header>
+
+<a class="cy-back-dashboard" href="./fleet-dashboard.html" aria-label="Back to Fleet Dashboard"><span aria-hidden="true">←</span> Back to Dashboard</a>
+<div id="boatHeroWeekly" class="cy-boat-hero" aria-label="Selected yacht"></div><div class="title"><h1 id="pageTitle">Weekly Yacht Inspection</h1><div class="sub" id="sectionSummary"></div></div>
+<section class="panel"><div class="meta"><label class="field" hidden aria-hidden="true">Yacht<select id="boatSelect"></select></label><label class="field">Inspection date<input id="inspectionDate" type="date" required></label><label class="field">Inspector<input id="inspector" placeholder="Technician name" maxlength="150" required></label></div><p class="source" id="sourceInfo" hidden></p><p class="warn" id="sourceWarning" hidden></p><p class="warn" id="readonlyWarning" hidden></p></section>
+<section class="panel" aria-label="Progress"><div class="progressrow"><strong>Inspection Progress</strong><strong id="progressText">0 / 0</strong></div><div class="bar"><div class="fill" id="progressFill"></div></div><p class="muted">All checkpoints must be recorded before cloud save. Notes are required for Not Satisfactory findings.</p></section>
+<div id="checklist"></div>
+<section class="panel"><label class="field">Overall observations / recommendations<textarea id="overallNotes" placeholder="Optional overall inspection summary"></textarea></label></section>
+<section class="panel cy-standard-weekly-actions" id="bottomActions" aria-label="Weekly inspection actions">
+<h2>Inspection Actions</h2>
+<div class="footer-actions cy-standard-actions">
+  <button class="btn primary" id="saveCloud" type="button" disabled>Save Inspection to Firebase</button>
+  <button class="btn" id="previewBtn" type="button">Preview Report</button>
+  <button class="btn cy-generate-pdf" id="generateWeeklyPdf" type="button">Generate PDF</button>
+</div>
+<div class="cy-hidden-weekly-actions" hidden aria-hidden="true">
+  <button class="btn" id="downloadPdf" type="button">Download Weekly PDF</button>
+  <button class="btn" id="deleteTest" type="button" hidden>Delete TEST Record</button>
+</div>
+<div class="cy-weekly-clear-bottom"><button class="btn cy-danger-action" id="resetDraft" type="button">Clear Draft</button></div>
+</section>
+<section class="panel cy-weekly-history-panel" id="weeklyHistoryPanel" aria-label="Weekly inspection history">
+<p id="weeklyCloudIdentity" class="cy-history-identity" role="status">Checking Firebase sign-in…</p>
+<h2>Inspection History &amp; Edit Notes</h2>
+<p class="cy-history-help">Firebase inspection history (authorized accounts only). Records are not uploaded to JobTread.</p>
+<div id="weeklyHistoryList" aria-live="polite"><p>No cloud inspection reports found for this yacht.</p></div>
+<p id="cloudStatus" role="status" class="status">Checking Firebase session…</p>
+<!-- Weekly TEST-only save restrictions remain enforced in Firebase and Firestore rules. -->
+</section>
+</main><div id="cyWeeklyPrintable" aria-hidden="true"></div><div id="weeklyPreviewModal" class="cy-weekly-modal" role="dialog" aria-modal="true" aria-label="Weekly PDF preview" hidden><div class="cy-weekly-modal-box"><div class="cy-weekly-modal-actions"><strong>Weekly Inspection Report Preview</strong><div><button class="btn primary" id="downloadFromPreview" type="button">Generate PDF</button><button class="btn" id="closeWeeklyPreview" type="button">Close</button></div></div><iframe id="weeklyPreviewFrame" title="Weekly inspection report preview"></iframe></div></div>
+<script src="./fleet-weekly-checklists.js"></script><script src="./fleet-weekly-four-yachts.js"></script><script src="./fleet-checklists.js"></script><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),templates=window.CY_FLEET_WEEKLY_TEMPLATES||{},names=Object.keys(templates),params=new URLSearchParams(location.search);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let boat=names.includes(params.get('boat'))?params.get('boat'):names[0],answers={},readonly=false,recordId=params.get('record')||'',record=null,auth=false,role='none',busy=false;
+const storageKey=()=>`cy-weekly-v1-draft-${boat}`;
+const californiaDate=()=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t)?.value||'';return `${get('year')}-${get('month')}-${get('day')}`;};
+const modeLabel={single:'Result',dual:'Port / STBD',dualReading:'Port / STBD Hours',reading:'Reading / Level'};
+function loadDraft(){answers={};if(recordId)return;$('inspectionDate').value=californiaDate();$('inspector').value='';$('overallNotes').value='';try{const x=JSON.parse(localStorage.getItem(storageKey())||'{}');answers=x.answers||{};$('inspectionDate').value=x.date||californiaDate();$('inspector').value=x.inspector||'';$('overallNotes').value=x.overallNotes||'';}catch(e){console.error('Cannot parse local draft',e);}}
+function persist(){if(readonly)return;try{localStorage.setItem(storageKey(),JSON.stringify({answers,date:$('inspectionDate').value,inspector:$('inspector').value,overallNotes:$('overallNotes').value,updatedAt:new Date().toISOString()}));}catch(e){console.warn('Draft could not be stored',e);setStatus('Local draft storage unavailable. Use PDF export for a backup.',true);}}
+function mark(it,a){switch(it.mode){case'dualReading':return String(a.portReading||'').trim()!==''&&String(a.stbdReading||'').trim()!=='';case'reading':return String(a.reading||'').trim()!=='';case'dual':return !!a.Port&&!!a.STBD;default:return !!a.Result;}}
+const findingSides=a=>['Result','Port','STBD'].filter(side=>a[side]==='Not Satisfactory');
+function issueText(a,side){return String(a['issue_'+side]||a.notes||'').trim();}
+function findingLines(a){return findingSides(a).map(side=>`${side==='Result'?'Finding':side}: ${issueText(a,side)||'Not Satisfactory'} (Priority: ${a['priority_'+side]||'Medium'})`);}
+function notesMissing(it,a){return findingSides(a).some(side=>!issueText(a,side));}
+function findingMarkup(i,a){return findingSides(a).map(side=>`<div class="finding-panel" role="group" aria-label="${side} required findings"><div class="finding-title">⚠ ${side==='Result'?'':' '+side+' — '}Notes / Recommendations *</div><label class="field">Describe the issue and recommended action (required)<textarea data-index="${i}" data-field="issue_${side}" rows="3" maxlength="3000" required placeholder="Describe the issue and recommended action (required)…">${esc(a['issue_'+side]||a.notes||'')}</textarea></label><label class="field">Priority<select data-index="${i}" data-field="priority_${side}">${['Low','Medium','High'].map(p=>`<option value="${p}"${(a['priority_'+side]||'Medium')===p?' selected':''}>${p}</option>`).join('')}</select></label></div>`).join('');}
+function count(){return templates[boat].items.filter((it,i)=>mark(it,answers[i]||{})).length;}
+function validNotes(){return !templates[boat].items.some((it,i)=>notesMissing(it,answers[i]||{}));}
+function updateProgress(){let n=count(),total=templates[boat].items.length;$('progressText').textContent=`${n} / ${total} (${Math.round(n/total*100)}%)`;$('progressFill').style.width=(n/total*100)+'%';$('saveCloud').disabled=!auth||busy||readonly||n!==total||!validNotes()||!$('inspector').value.trim()||!$('inspectionDate').value;}
+function setStatus(s,err=false){const node=$('cloudStatus');node.textContent=s;node.classList.toggle('error',err);node.hidden=!err && /^Connected to Firebase\b/.test(String(s));}
+function render(){let src=templates[boat];$('pageTitle').textContent=`${boat} — Weekly Inspection`;$('sectionSummary').textContent=`${src.items.length} checkpoints · ${new Set(src.items.map(v=>v.section)).size} sections`;$('sourceInfo').textContent='';$('sourceWarning').hidden=true;$('sourceWarning').textContent='';
+ $('boatSelect').value=boat;const profile=window.CY_FLEET_PROFILES?.[boat]||{};$('boatHeroWeekly').innerHTML=(profile.photo?'<img class="cy-boat-photo" src="'+esc(profile.photo)+'" alt="'+esc(boat)+' yacht">':'<div class="cy-no-photo">Yacht photo pending</div>')+'<div class="cy-boat-details"><h2>'+esc(boat)+'</h2><p>'+esc(profile.model||'Yacht model pending')+'</p><p>Weekly Inspection · '+src.items.length+' checkpoints</p></div>';
+ let bySection={};src.items.forEach((it,i)=>(bySection[it.section]??=[]).push({it,i}));
+ $('checklist').innerHTML=Object.entries(bySection).map(([section,items])=>`<section class="section"><h2><span>${esc(section)}</span><small>${items.length} checkpoints</small></h2>${items.map(({it,i})=>{
+ const a=answers[i]||{},select=(key,label)=>`<label class="field">${label}<select data-index="${i}" data-field="${key}"><option value="">Select result</option>${['Satisfactory','Not Satisfactory','N/A'].map(opt=>`<option value="${opt}"${a[key]===opt?' selected':''}>${opt}</option>`).join('')}</select></label>`;
+ const read=(key,label)=>`<label class="field">${label}<input data-index="${i}" data-field="${key}" inputmode="decimal" type="text" maxlength="90" placeholder="Enter value and units" value="${esc(a[key]||'')}"></label>`;
+ const fields=it.mode==='dualReading'?read('portReading','Port hours')+read('stbdReading','Starboard hours'):it.mode==='dual'?select('Port','Port')+select('STBD','Starboard'):it.mode==='reading'?read('reading','Recorded value'):select('Result','Inspection result');
+ return `<div class="item"><div class="itemhead"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="itemtitle">${esc(it.name)}</div><span class="tag">${modeLabel[it.mode]}</span></div><div class="inputs ${['single','reading'].includes(it.mode)?'one':''}">${fields}</div><div class="finding-area" data-finding-area="${i}">${findingMarkup(i,a)}</div><button type="button" class="note-toggle" data-note-toggle="${i}">${a.notes?'▾ Edit observation / note':'▸ + Observation / notes'}</button><div class="note-wrap" ${a.notes?'':'hidden'} id="notesWrap${i}"><label class="field">Notes / Recommendations<textarea data-index="${i}" data-field="notes" rows="2" maxlength="3000" placeholder="Add an observation, particularly for Not Satisfactory">${esc(a.notes||'')}</textarea></label></div></div>`;
+ }).join('')}</section>`).join('');
+ if(readonly)lockReport();updateProgress();}
+function lockReport(){for(const el of $('checklist').querySelectorAll('input,textarea,select,button')){el.disabled=true;}for(const id of ['inspector','inspectionDate','overallNotes','boatSelect'])$(id).disabled=true;$('saveCloud').disabled=true;$('resetDraft').disabled=true;$('readonlyWarning').hidden=false;$('readonlyWarning').textContent='Viewing an immutable saved TEST record. Original entries cannot be edited; return to Fleet Dashboard to start a new inspection.';}
+function switchBoat(next){if(!templates[next]||readonly)return;boat=next;loadDraft();render();}
+for(const name of names){let opt=document.createElement('option');opt.value=name;opt.textContent=name+(templates[name].provisional?' (provisional)':'');$('boatSelect').appendChild(opt)};
+$('boatSelect').addEventListener('change',()=>{switchBoat($('boatSelect').value);history.replaceState(null,'','?boat='+encodeURIComponent(boat));});
+$('checklist').addEventListener('click',e=>{const b=e.target.closest('[data-note-toggle]');if(!b)return;const wrap=$('notesWrap'+b.dataset.noteToggle);wrap.hidden=!wrap.hidden;b.textContent=wrap.hidden?'▸ + Observation / notes':'▾ Edit observation / note';});
+$('checklist').addEventListener('input',changed);$('checklist').addEventListener('change',changed);
+function changed(e){if(readonly)return;let el=e.target;if(el.dataset.index===undefined)return;let i=Number(el.dataset.index),key=el.dataset.field;answers[i]??={};answers[i][key]=el.value;if(['Result','Port','STBD'].includes(key)){
+ const area=$('checklist').querySelector('[data-finding-area="'+i+'"]');
+ if(area)area.innerHTML=findingMarkup(i,answers[i]);
+ if(el.value==='Not Satisfactory'){
+  const note=area?.querySelector('[data-field="issue_'+key+'"]');
+  // Focus the required field so the technician knows what must be entered.
+  note?.focus({preventScroll:true});
+ }
+}persist();updateProgress();}
+for(const id of ['inspectionDate','inspector','overallNotes'])$(id).addEventListener('input',()=>{persist();updateProgress()});
+$('resetDraft').addEventListener('click',()=>{if(!readonly&&confirm('Clear the current Weekly TEST draft for '+boat+'?')){localStorage.removeItem(storageKey());loadDraft();render();}});
+function snapshot(){const items=templates[boat].items,done=count();return {boat,inspectionDate:$('inspectionDate').value,inspector:$('inspector').value.trim(),checklist:JSON.parse(JSON.stringify(items)),answers:JSON.parse(JSON.stringify(answers)),overallNotes:$('overallNotes').value,completedCount:done,total:items.length};}
+async function loadRecord(){if(!recordId||!auth)return;try{setStatus('Loading saved Weekly TEST record…');record=await window.CY_FLEET_WEEKLY_CLOUD.get(recordId);if(record.boat!==boat)throw Error('Saved report yacht mismatch');readonly=true;answers=JSON.parse(JSON.stringify(record.answers||{}));$('inspectionDate').value=record.inspectionDate;$('inspector').value=record.inspector;$('overallNotes').value=record.overallNotes||'';render();$('deleteTest').hidden=role!=='admin'||record.testOnly!==true;setStatus('Loaded verified Weekly Firebase TEST report '+recordId);}catch(e){setStatus('Cannot open saved record: '+(e.code||e.message),true)}}
+$('saveCloud').addEventListener('click',async()=>{if(busy||readonly||!auth)return;if(count()!==templates[boat].items.length||!validNotes()){setStatus('Complete every checkpoint and add notes to Not Satisfactory findings.',true);return;}if(!confirm('Save '+boat+' WEEKLY inspection as TEST ONLY to Firebase? This is not an official report.'))return;busy=true;updateProgress();setStatus('Saving Weekly TEST record…');try{let id=await window.CY_FLEET_WEEKLY_CLOUD.create(snapshot());setStatus('Verified weekly TEST record saved: '+id);refreshWeeklyHistory();alert('Weekly TEST save verified on Firebase. Record ID: '+id+'\nView it under All Inspection History.');}catch(e){setStatus('Weekly Firebase save FAILED: '+(e.code||e.message)+' — local draft retained',true);alert('Weekly save failed: '+(e.code||e.message));}finally{busy=false;updateProgress()}});
+$('deleteTest').addEventListener('click',async()=>{if(!recordId||role!=='admin'||!confirm('Permanently delete this tagged Weekly TEST record?'))return;try{await window.CY_FLEET_WEEKLY_CLOUD.removeTest(recordId);alert('Test deletion verified.');location.href='./fleet-history.html';}catch(e){setStatus('Delete failed: '+(e.code||e.message),true)}});
+function reportData(){return readonly&&record?{...record,answers:answers}:snapshot()}
+function reportHTML(){const r=reportData();const findings=r.checklist.map((it,i)=>({it,i,a:r.answers[i]||{}})).filter(x=>findingSides(x.a).length||String(x.a.notes||'').trim());const result=a=>[a.Port&&'Port: '+a.Port,a.STBD&&'STBD: '+a.STBD,a.Result,a.reading,a.portReading&&'Port: '+a.portReading,a.stbdReading&&'STBD: '+a.stbdReading].filter(Boolean).join(' / ')||'—';return `<html><head><title>Weekly Inspection Preview</title><style>*{box-sizing:border-box}body{font:12px/1.45 Arial,sans-serif;color:#20242a;background:white;margin:0;padding:22px;overflow-wrap:anywhere}h1{font-size:21px;line-height:1.2;margin:14px 0 10px;border-top:2px solid #bd1534;padding-top:9px}.logo{background:#242424;color:white;padding:11px 13px 8px;font-size:12px;letter-spacing:1.1px;font-weight:800;display:inline-block;border-bottom:4px solid #d41434}h2{background:#eceff2;border-bottom:1px solid #bbb;padding:8px;font-size:13px;page-break-after:avoid;margin:14px 0 6px}table{width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed}td,th{border-bottom:1px solid #c8cbd0;padding:6px 5px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#f0f1f3;font-size:9px}td:first-child,th:first-child{width:7%}td:nth-child(2),th:nth-child(2){width:37%}td:nth-child(3),th:nth-child(3){width:25%}td:last-child,th:last-child{width:31%}tr{break-inside:avoid}section{page-break-inside:auto}.warning{color:#b81433;font-weight:bold}@media(max-width:600px){body{padding:11px;font-size:11px}h1{font-size:18px}.logo{font-size:10px}table{font-size:9px}td,th{padding:5px 3px}}@media print{button{display:none}}</style></head><body><div class="logo">COMBINED YACHTING INC.</div><h1>WEEKLY YACHT INSPECTION</h1><p><b>Boat:</b> ${esc(r.boat)} &nbsp; <b>Date:</b> ${esc(r.inspectionDate)} &nbsp; <b>Inspector:</b> ${esc(r.inspector)}</p><p>Completed: ${r.completedCount}/${r.total}</p><h2>Findings & Recommendations</h2>${findings.length?`<ul>${findings.map(x=>`<li>#${x.i+1} ${esc(x.it.name)}: ${esc([...findingLines(x.a),x.a.notes&&'Observation: '+x.a.notes].filter(Boolean).join(' | ')||'Observation recorded')}</li>`).join('')}</ul>`:'<p>None recorded.</p>'}${r.overallNotes?`<p><b>Overall notes:</b> ${esc(r.overallNotes)}</p>`:''}${[...new Set(r.checklist.map(it=>it.section))].map(section=>`<h2>${esc(section)}</h2><table><thead><tr><th>#</th><th>Inspection item</th><th>Result / Reading</th><th>Notes</th></tr></thead><tbody>${r.checklist.map((it,i)=>({it,i})).filter(x=>x.it.section===section).map(({it,i})=>`<tr><td>${i+1}</td><td>${esc(it.name)}</td><td>${esc(result(r.answers[i]||{}))}</td><td>${esc([...findingLines(r.answers[i]||{}),(r.answers[i]||{}).notes&&'Observation: '+(r.answers[i]||{}).notes].filter(Boolean).join(' | '))}</td></tr>`).join('')}</tbody></table>`).join('')}<div id="cyWeeklyPrintable" aria-hidden="true"></div></body></html>`;}
+// Mobile-safe HTML preview: Messenger/Android WebViews often cannot render blob:application/pdf in iframes.
+// Use the same report fields as the print view, but render ordinary HTML (like Monthly preview).
+function previewPdf(){
+ const frame=$('weeklyPreviewFrame');
+ frame.removeAttribute('src');
+ frame.srcdoc=reportHTML();
+ $('weeklyPreviewModal').hidden=false;
+ document.body.style.overflow='hidden';
+}
+function closeWeeklyPreview(){
+ $('weeklyPreviewModal').hidden=true;
+ $('weeklyPreviewFrame').removeAttribute('src');
+ $('weeklyPreviewFrame').removeAttribute('srcdoc');
+ document.body.style.overflow='';
+}
+$('previewBtn').addEventListener('click',previewPdf);
+$('closeWeeklyPreview').addEventListener('click',closeWeeklyPreview);
+// This action follows the same device-specific handling as the main Generate PDF button.
+$('downloadFromPreview').addEventListener('click',()=>{
+ closeWeeklyPreview();
+ generateWeeklyForDevice();
+});
+// pdf-lib creates a standalone PDF in the current tab, supporting desktop & mobile downloads.
+async function buildPdfBlob(){
+ if(!window.PDFLib)throw Error('PDF library unavailable. Check your internet connection.');
+ const r=reportData(),lib=window.PDFLib,pdf=await lib.PDFDocument.create();
+ const CY_MONTHLY_LOGO_B64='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';
+ const logoBytes=Uint8Array.from(atob(CY_MONTHLY_LOGO_B64),c=>c.charCodeAt(0));
+ const logoImage=await pdf.embedJpg(logoBytes);
+ const reg=await pdf.embedFont(lib.StandardFonts.Helvetica),bold=await pdf.embedFont(lib.StandardFonts.HelveticaBold);
+ const RED=lib.rgb(.79,.07,.19),DARK=lib.rgb(.12,.14,.16),GRAY=lib.rgb(.37,.40,.43),LIGHT=lib.rgb(.92,.94,.95),LINE=lib.rgb(.78,.80,.82),WHITE=lib.rgb(1,1,1);
+ const W=595,H=842,M=38,R=W-M,CONTENT=R-M,marginBottom=50;
+ let page,y;
+ const ascii=x=>String(x??'').replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,'-').replace(/[\u2022]/g,'-').replace(/[^\x20-\x7e]/g,'?');
+ const measure=(v,font,size)=>font.widthOfTextAtSize(ascii(v),size);
+ function lines(v,maxWidth,font=reg,size=8){
+  const result=[];
+  for(const para of ascii(v).split(/\n/)){
+   let row='';
+   for(const word of para.split(/\s+/).filter(Boolean)){
+    const candidate=row?row+' '+word:word;
+    if(measure(candidate,font,size)>maxWidth && row){result.push(row);row=word;}else row=candidate;
+    // Do not let exceptionally long tokens bleed into neighboring columns.
+    while(measure(row,font,size)>maxWidth && row.length>1){let cut=row.length-1;while(cut>1 && measure(row.slice(0,cut),font,size)>maxWidth)cut--;result.push(row.slice(0,cut));row=row.slice(cut);}
+   }
+   result.push(row);
+  }
+  return result.length?result:[''];
+ }
+ function drawText(v,x,base,size=8,font=reg,color=DARK){page.drawText(ascii(v),{x,y:base,size,font,color});}
+ function rule(base,color=LINE){page.drawLine({start:{x:M,y:base},end:{x:R,y:base},thickness:.55,color});}
+ function newPage(){
+  page=pdf.addPage([W,H]);y=H-38;
+  // Exact artwork used by the Monthly preview (including its red logo underline).
+  const logoWidth=208,logoHeight=logoWidth*logoImage.height/logoImage.width;
+  page.drawImage(logoImage,{x:M,y:y-logoHeight,width:logoWidth,height:logoHeight});
+  drawText(`${r.boat.toUpperCase()} · WEEKLY INSPECTION`,R-214,y-17,8,reg,GRAY);
+  page.drawLine({start:{x:M,y:y-logoHeight-7},end:{x:R,y:y-logoHeight-7},thickness:1.4,color:RED});
+  y-=logoHeight+25;
+ }
+ function room(height){if(y-height<marginBottom)newPage();}
+ function heading(label){room(34);page.drawRectangle({x:M,y:y-25,width:CONTENT,height:25,color:LIGHT});drawText(label,M+7,y-17,10,bold,DARK);y-=31;}
+ function paragraph(v,color=DARK){let ls=lines(v,CONTENT-6,reg,8);room(ls.length*11+5);for(const t of ls){drawText(t,M+4,y-9,8,reg,color);y-=11;}y-=5;}
+ function entryLabel(v){const ls=lines(v,CONTENT-8,bold,8);room(ls.length*11+8);for(const t of ls){drawText(t,M+4,y-9,8,bold,DARK);y-=11;}y-=4;}
+ function resultText(a){return [a.Result,a.Port&&'Port: '+a.Port,a.STBD&&'STBD: '+a.STBD,a.reading,a.portReading&&'Port: '+a.portReading,a.stbdReading&&'STBD: '+a.stbdReading].filter(Boolean).join(' / ')||'-';}
+ function notesText(a){return [...findingLines(a),a.notes&&'Observation: '+a.notes].filter(Boolean).join(' | ');}
+ newPage();
+ drawText('WEEKLY YACHT INSPECTION REPORT',M,y,17,bold,DARK);y-=25;
+ for(const meta of [`Boat / Job: ${r.boat}     Inspection Date: ${r.inspectionDate||'-'}`,`Inspected By: ${r.inspector||'-'}     Completed: ${r.completedCount}/${r.total}`]){room(17);drawText(meta,M,y,8.6,reg,DARK);y-=17;}
+ rule(y+4);y-=12;
+ room(31);drawText('Findings & Recommendations',M,y-12,11,bold,DARK);y-=18;rule(y);y-=9;
+ let found=0;
+ r.checklist.forEach((it,i)=>{
+  const a=r.answers[i]||{},details=notesText(a);
+  if(!details)return;
+  found++;
+  entryLabel(`#${i+1} ${it.name}`);paragraph(details);
+ });
+ if(!found)paragraph('None recorded.',GRAY);
+ if(r.overallNotes){entryLabel('Overall Observations / Recommendations');paragraph(r.overallNotes);}
+ for(const sec of [...new Set(r.checklist.map(it=>it.section))]){
+  room(62);heading(`${sec} - ${r.checklist.filter(it=>it.section===sec).length} Checkpoints`);
+  const widths=[27,216,120,CONTENT-27-216-120],xs=[M,M+27,M+243,M+363];
+  function tableHeader(){room(24);page.drawRectangle({x:M,y:y-22,width:CONTENT,height:22,color:LIGHT});
+   ['#','INSPECTION ITEM','RESULT / READING','NOTES / RECOMMENDATIONS'].forEach((v,k)=>drawText(v,xs[k]+4,y-14,k===3?6:6.5,bold,DARK));y-=22;rule(y);}
+  tableHeader();
+  for(let i=0;i<r.checklist.length;i++){
+   const it=r.checklist[i];if(it.section!==sec)continue;
+   const a=r.answers[i]||{};
+   const cols=[String(i+1),it.name,resultText(a),notesText(a)];
+   const fontsize=[7.3,7.8,7.2,7.2];
+   const split=cols.map((v,j)=>lines(v,widths[j]-9,reg,fontsize[j]));
+   const rows=Math.max(...split.map(x=>x.length));
+   const height=Math.max(22,rows*11+9);
+   if(y-height<marginBottom){newPage();heading(`${sec} (continued)`);tableHeader();}
+   if(i%2===0)page.drawRectangle({x:M,y:y-height,width:CONTENT,height,color:lib.rgb(.985,.986,.987)});
+   for(let j=0;j<4;j++)split[j].forEach((t,k)=>drawText(t,xs[j]+4,y-12-k*11,fontsize[j],reg,DARK));
+   y-=height;rule(y);
+  }
+  y-=15;
+ }
+ const pages=pdf.getPages();pages.forEach((p,i)=>p.drawText(`Combined Yachting Inc.  |  Weekly Inspection  |  ${i+1} / ${pages.length}`,{x:M,y:23,size:7.4,font:reg,color:GRAY}));
+ const bytes=await pdf.save();return new Blob([bytes],{type:'application/pdf'});
+}
+
+function weeklyPrintContent(){
+ const r=reportData();const result=a=>[a.Port&&'Port: '+a.Port,a.STBD&&'STBD: '+a.STBD,a.Result,a.reading,a.portReading&&'Port: '+a.portReading,a.stbdReading&&'STBD: '+a.stbdReading].filter(Boolean).join(' / ')||'—';
+ const findings=r.checklist.map((it,i)=>({it,i,a:r.answers[i]||{}})).filter(x=>findingSides(x.a).length||String(x.a.notes||'').trim());
+ const issues=findings.length?`<ul>${findings.map(({it,i,a})=>`<li><b>#${i+1} ${esc(it.name)}</b>: ${esc([...findingLines(a),a.notes&&'Observation: '+a.notes].filter(Boolean).join(' | '))}</li>`).join('')}</ul>`:'<p>None recorded.</p>';
+ const groups=[...new Set(r.checklist.map(x=>x.section))].map(section=>{
+   const entries=r.checklist.map((it,i)=>({it,i})).filter(x=>x.it.section===section);
+   return `<section><h2>${esc(section)} · ${entries.length} Checkpoints</h2><table><colgroup><col style="width:6%"><col style="width:39%"><col style="width:22%"><col style="width:33%"></colgroup><thead><tr><th>#</th><th>INSPECTION ITEM</th><th>RESULT / READING</th><th>NOTES / RECOMMENDATIONS</th></tr></thead><tbody>${entries.map(({it,i})=>{const a=r.answers[i]||{};return `<tr><td>${i+1}</td><td>${esc(it.name)}</td><td>${esc(result(a))}</td><td>${esc([...findingLines(a),a.notes&&'Observation: '+a.notes].filter(Boolean).join(' | '))}</td></tr>`}).join('')}</tbody></table></section>`;
+ }).join('');
+ return `<div class="cy-print-logo">COMBINED YACHTING INC.<div style="margin-top:4px"></div></div><div class="cy-print-heading">WEEKLY YACHT INSPECTION REPORT</div><div class="cy-print-meta"><b>Boat / Job:</b> ${esc(r.boat)} &nbsp;&nbsp; <b>Inspection Date:</b> ${esc(r.inspectionDate||'Not entered')} &nbsp;&nbsp; <b>Inspected By:</b> ${esc(r.inspector||'Not entered')}<div><b>Applicable Items:</b> ${r.total} &nbsp;&nbsp; <b>Completed:</b> ${r.completedCount}</div></div><h2>Findings & Recommendations</h2><div class="cy-print-findings">${issues}${r.overallNotes?`<p><b>Overall:</b> ${esc(r.overallNotes)}</p>`:''}</div>${groups}`;
+}
+function isAppleMobile(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);}
+function isAndroidMobile(){return /Android/i.test(navigator.userAgent) || /Android/i.test(navigator.userAgentData?.platform||'');}
+function isInAppBrowser(){return /FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent);}
+function printWeeklyNatively(){
+ // Keep this synchronous in the tap handler: Android Chrome needs the user gesture.
+ // Same Print / Save as PDF mechanism as Monthly, with NO synthetic PDF download.
+ if(isInAppBrowser()){
+   alert('For Save as PDF, open this inspection in Chrome (Messenger menu \u2192 Open in browser). In-app browsers may not support native printing. Your inspection draft stays saved.');
+   return;
+ }
+ $('cyWeeklyPrintable').innerHTML=weeklyPrintContent();
+ if(typeof window.print !== 'function'){
+   alert('Native printing is not available here. Open this inspection in Chrome and use Generate PDF, or use the browser Print menu.');
+   return;
+ }
+ try{window.print();}catch(err){console.error('Native print failed',err);alert('Print is unavailable in this browser. Open in Chrome and select Save as PDF from the print menu.');}
+}
+async function shareWeeklyOnIOS(){
+ const r=reportData(),blob=await buildPdfBlob(),fileName=(r.boat+'_'+r.inspectionDate+'_Weekly_Inspection.pdf').replace(/[^a-zA-Z0-9._-]/g,'_');
+ const file=new File([blob],fileName,{type:'application/pdf'});
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:r.boat+' Weekly Inspection'});return;}
+  catch(err){if(err.name==='AbortError')return;console.warn('iOS share failed, opening PDF preview instead',err);}
+ }
+ const url=URL.createObjectURL(blob);
+ // iOS users can use the native Safari Share > Save to Files from the PDF tab.
+ const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),120000);
+}
+function generateWeeklyForDevice(){
+ // iOS uses its native file Share sheet; Android and desktop use Print / Save as PDF.
+ // Do not fall through to automatic PDF download when an Android WebView masks UA.
+ if(isAppleMobile()){
+   shareWeeklyOnIOS().catch(err=>{console.error(err);alert('Unable to share Weekly PDF: '+err.message)});
+   return;
+ }
+ printWeeklyNatively();
+}
+async function downloadPdf(){const r=reportData(),blob=await buildPdfBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(r.boat+'_'+r.inspectionDate+'_Weekly_Inspection.pdf').replace(/[^a-zA-Z0-9._-]/g,'_');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+$('downloadPdf').addEventListener('click',()=>downloadPdf().catch(e=>{console.error(e);alert('PDF export failed: '+e.message)}));
+$('generateWeeklyPdf').addEventListener('click',generateWeeklyForDevice);
+let weeklyUserEmail='';
+async function refreshWeeklyHistory(){
+ if(!auth){$('weeklyCloudIdentity').textContent='Firebase sign-in required';return;}
+ const historyList=$('weeklyHistoryList');
+ try{
+  const entries=await window.CY_FLEET_WEEKLY_CLOUD.list(boat);
+  const rows=Array.isArray(entries)?entries:(entries?.records||entries?.items||[]);
+  $('weeklyCloudIdentity').textContent='Connected to Firebase · '+weeklyUserEmail+' · '+rows.length+' records';
+  historyList.innerHTML=rows.length?rows.map(r=>'<div class="cy-weekly-history-row"><div><strong>'+esc(r.inspectionDate||'Undated')+' · '+esc(r.inspector||'Inspector not entered')+'</strong><p>'+esc((r.completedCount??0)+'/'+(r.total??r.checklist?.length??0))+' checkpoints · '+(r.testOnly?'TEST record':'Saved report')+'</p></div><a class="cy-weekly-history-open" href="./fleet-weekly.html?boat='+encodeURIComponent(boat)+'&record='+encodeURIComponent(r.id)+'">View Report / PDF</a></div>').join(''):'<p>No cloud inspection reports found for this yacht.</p>';
+ }catch(e){$('weeklyCloudIdentity').textContent='Connected to Firebase · '+weeklyUserEmail;historyList.textContent='Unable to load weekly cloud history: '+(e.code||e.message||'Unknown error');}
+}
+
+loadDraft();render();
+window.addEventListener('cy-fleet-weekly-auth',async e=>{auth=!!e.detail?.authorized;role=e.detail?.role||'none';if(!auth){$('main').hidden=true;$('loginNotice').style.display='block';$('loginNotice').innerHTML='Authorized Fleet login required. <a href="./fleet-dashboard.html">Sign in to Fleet Dashboard</a>.';return;}$('loginNotice').style.display='none';$('main').hidden=false;weeklyUserEmail=e.detail?.user?.email||'approved account';setStatus('Connected to Firebase · '+weeklyUserEmail+' · role: '+role);if(recordId)await loadRecord();else updateProgress();await refreshWeeklyHistory();});
+})();
+</script><script type="module" src="./fleet-weekly-firebase.js"></script></body></html>
