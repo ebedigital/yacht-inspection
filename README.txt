@@ -1,11 +1,7 @@
-Combined Yachting Connect — Approved banner V3
+COMBINED YACHTING - Weekly PDF branding update
 
-Only two files are needed in the EXISTING yacht-inspection repository root:
-1. fleet-dashboard.html (replace previous pilot file)
-2. assets/cy-connect-banner.webp (add inside existing assets folder)
+Changes: Weekly PDF uses the same embedded Combined Yachting logo artwork as the Monthly report, matching red rule, larger report title, findings separator, cleaner section header. The existing PDF preview with Download PDF / Close remains.
 
-Keep fleet-checklists.js, fleet-monthly.html, all original yacht images, index.html, monthly.html, weekly.html and Firebase scripts unchanged.
+Installation: Back up existing fleet-weekly.html in your GitHub repo, then replace only fleet-weekly.html with this file. Do not replace Firebase or checklist JS files. GitHub Pages may take time to refresh; hard-refresh browser.
 
-Test by opening fleet-dashboard.html alongside the original JS and assets. The public GitHub Pages test route is /yacht-inspection/fleet-dashboard.html only after a push.
-
-This is a visual banner-only change; not an authentication or Firebase change.
+Scope: Display only. No Firebase changes or records touched. Verify sample downloads on desktop and mobile.
