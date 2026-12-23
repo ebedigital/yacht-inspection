@@ -99,18 +99,82 @@ $('previewBtn').addEventListener('click',previewPdf);
 $('closeWeeklyPreview').addEventListener('click',()=>{$('weeklyPreviewModal').hidden=true;$('weeklyPreviewFrame').removeAttribute('src');document.body.style.overflow='';if(previewObjectUrl)URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=null});
 $('downloadFromPreview').addEventListener('click',()=>downloadPdf().catch(e=>alert('PDF download failed: '+e.message)));
 // pdf-lib creates a standalone PDF in the current tab, supporting desktop & mobile downloads.
-async function buildPdfBlob(){if(!window.PDFLib){alert('PDF library unavailable. Check internet connection or use Preview / Print → Save as PDF.');return;}
-const r=reportData(),lib=window.PDFLib,pdf=await lib.PDFDocument.create(),reg=await pdf.embedFont(lib.StandardFonts.Helvetica),bold=await pdf.embedFont(lib.StandardFonts.HelveticaBold),RED=lib.rgb(.78,.06,.17),DARK=lib.rgb(.08,.09,.11),GRAY=lib.rgb(.35,.38,.4),W=595,H=842,M=38;let page,y;
-function newPage(){page=pdf.addPage([W,H]);y=H-42;page.drawRectangle({x:M,y:H-64,width:W-2*M,height:31,color:DARK});page.drawText('COMBINED YACHTING INC.',{x:M+12,y:H-54,size:13,font:bold,color:lib.rgb(1,1,1)});page.drawRectangle({x:M,y:H-68,width:W-2*M,height:3,color:RED});y=H-88;}
-function text(str,x,size=9,font=reg,color=DARK){const ascii=String(str).replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\x7e]/g,'?');page.drawText(ascii,{x,y,size,font,color})}
-function wrap(v,max=82){const words=String(v??'').replace(/\n/g,' ').split(/\s+/),rows=[];let line='';for(const word of words){if((line+' '+word).trim().length>max){if(line)rows.push(line);line=word;}else line=(line+' '+word).trim();}if(line)rows.push(line);return rows.length?rows:[''];}
-function row(lines,height=13){if(y<63)newPage();for(const line of lines){if(y<55)newPage();text(line,M+3,8,reg,DARK);y-=height}}
-newPage();text('WEEKLY YACHT INSPECTION',M,14,bold,DARK);y-=23;
-for(const v of ['Boat: '+r.boat,'Date: '+r.inspectionDate+'     Inspector: '+r.inspector,'Completed: '+r.completedCount+'/'+r.total]){text(v,M,9,reg,GRAY);y-=17;}
-y-=9;text('FINDINGS & RECOMMENDATIONS',M,11,bold,RED);y-=19;let findings=[];r.checklist.forEach((it,i)=>{const a=r.answers[i]||{};if(a.notes||findingSides(a).length)findings.push('#'+(i+1)+' '+it.name+': '+[...findingLines(a),a.notes&&'Observation: '+a.notes].filter(Boolean).join(' | '));});if(!findings.length)findings=['None recorded.'];for(const f of findings)row(wrap(f,110).map(x=>'• '+x),12);if(r.overallNotes){y-=10;row(wrap('Overall: '+r.overallNotes,105),12);}
-let previous='';r.checklist.forEach((it,i)=>{if(it.section!==previous){previous=it.section;if(y<95)newPage();y-=14;text(previous.toUpperCase(),M,11,bold,RED);y-=17;}
-const a=r.answers[i]||{};const val=[a.Result,a.Port&&'P '+a.Port,a.STBD&&'S '+a.STBD,a.reading,a.portReading&&'P '+a.portReading,a.stbdReading&&'S '+a.stbdReading].filter(Boolean).join(' / ')||'—';const note=[...findingLines(a),a.notes&&'Observation: '+a.notes].filter(Boolean).join(' | ');const full=String(i+1).padStart(2,'0')+'  '+it.name+' — '+val+(note?' · '+note:'');row(wrap(full,107),12);y-=4;});
-const pages=pdf.getPages();pages.forEach((p,i)=>p.drawText('CY Weekly Inspection • '+(i+1)+' / '+pages.length,{x:M,y:22,size:8,font:reg,color:GRAY}));const bytes=await pdf.save();return new Blob([bytes],{type:'application/pdf'});}
+async function buildPdfBlob(){
+ if(!window.PDFLib)throw Error('PDF library unavailable. Check your internet connection.');
+ const r=reportData(),lib=window.PDFLib,pdf=await lib.PDFDocument.create();
+ const reg=await pdf.embedFont(lib.StandardFonts.Helvetica),bold=await pdf.embedFont(lib.StandardFonts.HelveticaBold);
+ const RED=lib.rgb(.79,.07,.19),DARK=lib.rgb(.12,.14,.16),GRAY=lib.rgb(.37,.40,.43),LIGHT=lib.rgb(.92,.94,.95),LINE=lib.rgb(.78,.80,.82),WHITE=lib.rgb(1,1,1);
+ const W=595,H=842,M=38,R=W-M,CONTENT=R-M,marginBottom=50;
+ let page,y;
+ const ascii=x=>String(x??'').replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,'-').replace(/[\u2022]/g,'-').replace(/[^\x20-\x7e]/g,'?');
+ const measure=(v,font,size)=>font.widthOfTextAtSize(ascii(v),size);
+ function lines(v,maxWidth,font=reg,size=8){
+  const result=[];
+  for(const para of ascii(v).split(/\n/)){
+   let row='';
+   for(const word of para.split(/\s+/).filter(Boolean)){
+    const candidate=row?row+' '+word:word;
+    if(measure(candidate,font,size)>maxWidth && row){result.push(row);row=word;}else row=candidate;
+    // Do not let exceptionally long tokens bleed into neighboring columns.
+    while(measure(row,font,size)>maxWidth && row.length>1){let cut=row.length-1;while(cut>1 && measure(row.slice(0,cut),font,size)>maxWidth)cut--;result.push(row.slice(0,cut));row=row.slice(cut);}
+   }
+   result.push(row);
+  }
+  return result.length?result:[''];
+ }
+ function drawText(v,x,base,size=8,font=reg,color=DARK){page.drawText(ascii(v),{x,y:base,size,font,color});}
+ function rule(base,color=LINE){page.drawLine({start:{x:M,y:base},end:{x:R,y:base},thickness:.55,color});}
+ function newPage(){
+  page=pdf.addPage([W,H]);y=H-45;
+  page.drawRectangle({x:M,y:y-24,width:200,height:27,color:DARK});
+  drawText('COMBINED YACHTING INC.',M+10,y-16,10,bold,WHITE);
+  page.drawRectangle({x:M,y:y-29,width:CONTENT,height:2,color:RED});
+  y-=55;
+ }
+ function room(height){if(y-height<marginBottom)newPage();}
+ function heading(label){room(31);page.drawRectangle({x:M,y:y-24,width:CONTENT,height:24,color:LIGHT});drawText(label,M+7,y-17,10,bold,DARK);y-=30;}
+ function paragraph(v,color=DARK){let ls=lines(v,CONTENT-6,reg,8);room(ls.length*11+5);for(const t of ls){drawText(t,M+4,y-9,8,reg,color);y-=11;}y-=5;}
+ function entryLabel(v){const ls=lines(v,CONTENT-8,bold,8);room(ls.length*11+8);for(const t of ls){drawText(t,M+4,y-9,8,bold,DARK);y-=11;}y-=4;}
+ function resultText(a){return [a.Result,a.Port&&'Port: '+a.Port,a.STBD&&'STBD: '+a.STBD,a.reading,a.portReading&&'Port: '+a.portReading,a.stbdReading&&'STBD: '+a.stbdReading].filter(Boolean).join(' / ')||'-';}
+ function notesText(a){return [...findingLines(a),a.notes&&'Observation: '+a.notes].filter(Boolean).join(' | ');}
+ newPage();
+ drawText('WEEKLY YACHT INSPECTION REPORT',M,y,15,bold,DARK);y-=21;
+ for(const meta of [`Boat / Job: ${r.boat}     Inspection Date: ${r.inspectionDate||'-'}`,`Inspected By: ${r.inspector||'-'}     Completed: ${r.completedCount}/${r.total}`]){room(17);drawText(meta,M,y,8.6,reg,DARK);y-=17;}
+ rule(y+4);y-=9;
+ heading('Findings & Recommendations');
+ let found=0;
+ r.checklist.forEach((it,i)=>{
+  const a=r.answers[i]||{},details=notesText(a);
+  if(!details)return;
+  found++;
+  entryLabel(`#${i+1} ${it.name}`);paragraph(details);
+ });
+ if(!found)paragraph('None recorded.',GRAY);
+ if(r.overallNotes){entryLabel('Overall Observations / Recommendations');paragraph(r.overallNotes);}
+ for(const sec of [...new Set(r.checklist.map(it=>it.section))]){
+  room(62);heading(`${sec} - ${r.checklist.filter(it=>it.section===sec).length} Checkpoints`);
+  const widths=[27,216,120,CONTENT-27-216-120],xs=[M,M+27,M+243,M+363];
+  function tableHeader(){room(24);page.drawRectangle({x:M,y:y-22,width:CONTENT,height:22,color:LIGHT});
+   ['#','INSPECTION ITEM','RESULT / READING','NOTES / RECOMMENDATIONS'].forEach((v,k)=>drawText(v,xs[k]+4,y-14,k===3?6:6.5,bold,DARK));y-=22;rule(y);}
+  tableHeader();
+  for(let i=0;i<r.checklist.length;i++){
+   const it=r.checklist[i];if(it.section!==sec)continue;
+   const a=r.answers[i]||{};
+   const cols=[String(i+1),it.name,resultText(a),notesText(a)];
+   const fontsize=[7.3,7.8,7.2,7.2];
+   const split=cols.map((v,j)=>lines(v,widths[j]-9,reg,fontsize[j]));
+   const rows=Math.max(...split.map(x=>x.length));
+   const height=Math.max(22,rows*11+9);
+   if(y-height<marginBottom){newPage();heading(`${sec} (continued)`);tableHeader();}
+   if(i%2===0)page.drawRectangle({x:M,y:y-height,width:CONTENT,height,color:lib.rgb(.985,.986,.987)});
+   for(let j=0;j<4;j++)split[j].forEach((t,k)=>drawText(t,xs[j]+4,y-12-k*11,fontsize[j],reg,DARK));
+   y-=height;rule(y);
+  }
+  y-=15;
+ }
+ const pages=pdf.getPages();pages.forEach((p,i)=>p.drawText(`Combined Yachting Inc.  |  Weekly Inspection  |  ${i+1} / ${pages.length}`,{x:M,y:23,size:7.4,font:reg,color:GRAY}));
+ const bytes=await pdf.save();return new Blob([bytes],{type:'application/pdf'});
+}
 async function downloadPdf(){const r=reportData(),blob=await buildPdfBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(r.boat+'_'+r.inspectionDate+'_Weekly_Inspection.pdf').replace(/[^a-zA-Z0-9._-]/g,'_');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 $('downloadPdf').addEventListener('click',()=>downloadPdf().catch(e=>{console.error(e);alert('PDF export failed: '+e.message)}));
 loadDraft();render();
