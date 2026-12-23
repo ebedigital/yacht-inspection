@@ -1,7 +1,10 @@
-COMBINED YACHTING - Weekly PDF branding update
+COMBINED YACHTING — Compact Back to Dashboard
 
-Changes: Weekly PDF uses the same embedded Combined Yachting logo artwork as the Monthly report, matching red rule, larger report title, findings separator, cleaner section header. The existing PDF preview with Download PDF / Close remains.
+Replace ONLY fleet-monthly.html and fleet-weekly.html at your GitHub repository root. Preserve other files.
 
-Installation: Back up existing fleet-weekly.html in your GitHub repo, then replace only fleet-weekly.html with this file. Do not replace Firebase or checklist JS files. GitHub Pages may take time to refresh; hard-refresh browser.
+Change: small 12px left-aligned Back to Dashboard link below the top brand header and above the yacht photo on both pages. Mobile text 11px. Link: ./fleet-dashboard.html.
 
-Scope: Display only. No Firebase changes or records touched. Verify sample downloads on desktop and mobile.
+Weekly base: CY_Weekly_PDF_Monthly_Matching (keeps latest branded Weekly PDF design).
+Monthly base: cy_weekly_pdf_update (keeps yacht-image banner and existing Monthly PDF).
+
+No Firebase code, checklist source files, or inspection data were modified. Test both pages and PDF previews after deployment.

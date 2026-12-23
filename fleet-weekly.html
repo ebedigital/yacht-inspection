@@ -11,6 +11,11 @@
 .finding-panel textarea,.finding-panel select{background:#281d22;border:1px solid #915467;color:white}
 .finding-panel textarea{min-height:84px}
 @media(max-width:580px){.finding-panel{margin-left:0}.note-wrap{margin-left:0}}
+
+/* Compact return link, matching Monthly and Weekly inspection pages. */
+.cy-back-dashboard{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin:12px 0 3px;padding:6px 10px;background:#30363e;color:#f6f7f9!important;border:1px solid #626b75;border-radius:6px;text-decoration:none;font:600 12px/1.35 Inter,Arial,sans-serif;letter-spacing:0;transition:background .15s ease}
+.cy-back-dashboard:hover,.cy-back-dashboard:focus-visible{background:#424c57;border-color:#929ba6}
+@media(max-width:560px){.cy-back-dashboard{margin:9px 0 2px;padding:5px 9px;font-size:11px}}
 </style><style id="cy-weekly-photo-and-preview">
 @media screen{.topnav,.pill,#boatSelect{display:none!important}.page .panel .meta label:first-child{display:none!important}.brand small{letter-spacing:.05em}
 .cy-boat-hero{overflow:hidden;border:1px solid #545c66;border-radius:12px;background:#202429;color:#fff;margin:16px 0}
@@ -27,6 +32,7 @@
 <main id="main" class="page" hidden>
 <header class="brand"><div class="logo">COMBINED YACHTING INC.</div><small>WEEKLY YACHT INSPECTION</small></header>
 
+<a class="cy-back-dashboard" href="./fleet-dashboard.html" aria-label="Back to Fleet Dashboard"><span aria-hidden="true">←</span> Back to Dashboard</a>
 <div id="boatHeroWeekly" class="cy-boat-hero" aria-label="Selected yacht"></div><div class="title"><h1 id="pageTitle">Weekly Yacht Inspection</h1><div class="sub" id="sectionSummary"></div></div>
 <section class="panel"><div class="meta"><label class="field">Yacht<select id="boatSelect"></select></label><label class="field">Inspection date<input id="inspectionDate" type="date" required></label><label class="field">Inspector<input id="inspector" placeholder="Technician name" maxlength="150" required></label></div><p class="source" id="sourceInfo" hidden></p><p class="warn" id="sourceWarning" hidden></p><p class="warn" id="readonlyWarning" hidden></p></section>
 <section class="panel" aria-label="Progress"><div class="progressrow"><strong>Inspection Progress</strong><strong id="progressText">0 / 0</strong></div><div class="bar"><div class="fill" id="progressFill"></div></div><p class="muted">All checkpoints must be recorded before cloud save. Notes are required for Not Satisfactory findings.</p></section>
